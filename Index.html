@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC Expedition 2027 · Bengaluru to Annapurna Base Camp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a14;--ink:#eaf1ff;--mut:#93a6c9;--acc:#ffb454;--acc2:#7fdcff;--ok:#6ee7a8;--warn:#ff8a65;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+#bar{position:fixed;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc2),var(--acc));transform-origin:0 50%;transform:scaleX(0);z-index:100}
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:11px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);position:relative;transition:.3s;display:block}
+#dots a.on{background:var(--acc);transform:scale(1.5);box-shadow:0 0 12px var(--acc)}
+#dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:11px;background:rgba(6,10,20,.9);padding:3px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:.2s}
+#dots a:hover span{opacity:1}
+@media(max-width:900px){#dots{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;min-height:660px;overflow:hidden;background:#070c24}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(6,10,20,.96) 8%,rgba(6,10,20,.55) 48%,transparent);pointer-events:none}
+.hero-copy{position:absolute;left:0;right:0;bottom:7vh;text-align:center;padding:0 20px;z-index:3}
+.kicker{letter-spacing:.36em;font-size:12px;color:var(--acc);opacity:0;animation:fadeUp 1.2s .8s forwards}
+h1.title{font-weight:800;font-size:clamp(46px,9.4vw,132px);line-height:.95;letter-spacing:-.035em;text-shadow:0 10px 60px rgba(0,0,0,.5);margin:12px 0 14px;perspective:600px}
+h1.title span.l{display:block}
+h1.title .ch{display:inline-block;opacity:0;transform:translateY(46px) rotateX(70deg);animation:chIn 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1.title .l:last-child .ch{background:linear-gradient(180deg,#fff 20%,#ffcf93);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(14px,1.6vw,19px);color:#cfe0ff;opacity:0;animation:fadeUp 1.2s 2.2s forwards}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:26px 0 22px;opacity:0;animation:fadeUp 1.2s 2.6s forwards}
+.stats div{background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:18px;padding:10px 20px;min-width:118px}
+.stats b{display:block;font-size:clamp(20px,2.6vw,30px);font-weight:800}
+.stats small{color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.cta{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(135deg,var(--acc),#ff7a45);color:#1b0f05;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:99px;box-shadow:0 14px 50px -10px rgba(255,140,60,.7);opacity:0;animation:fadeUp 1.2s 3s forwards;transition:transform .25s}
+.cta:hover{transform:translateY(-3px) scale(1.03)}
+.cta i{display:inline-block;animation:bounce 1.6s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes chIn{to{opacity:1;transform:none}}
+@keyframes bounce{50%{transform:translateY(5px)}}
+#hsT{animation:skyT 9s ease-out forwards}#hsB{animation:skyB 9s ease-out forwards}
+@keyframes skyT{from{stop-color:#04071a}to{stop-color:#2a4a9e}}
+@keyframes skyB{from{stop-color:#101b45}to{stop-color:#ff9a62}}
+.hstars{animation:fOut 8s 1.5s forwards}@keyframes fOut{to{opacity:0}}
+.hsun{animation:sunr 10s cubic-bezier(.2,.7,.2,1) forwards}@keyframes sunr{from{transform:translateY(300px)}to{transform:none}}
+.alpen{opacity:0;mix-blend-mode:screen;animation:alp 8s 1.2s ease-out forwards,pulse 5s 9.2s ease-in-out infinite alternate}
+@keyframes alp{to{opacity:1}}@keyframes pulse{from{opacity:.7}to{opacity:1}}
+.plume{animation:plume 9s linear infinite}@keyframes plume{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}100%{transform:translate(260px,-30px);opacity:0}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(4.2);opacity:0}}
+.fl{transform-box:fill-box;transform-origin:50% 0;animation:flw 1.4s ease-in-out infinite alternate}
+@keyframes flw{from{transform:skewX(-10deg) scaleY(1)}to{transform:skewX(12deg) scaleY(.88)}}
+.tw{animation:tw 3.2s ease-in-out infinite alternate}@keyframes tw{from{opacity:.2}to{opacity:1}}
+
+/* ---------- SCENES ---------- */
+.notice{max-width:980px;margin:-40px auto 0;position:relative;z-index:5;background:rgba(255,180,84,.09);border:1px solid rgba(255,180,84,.35);border-radius:18px;padding:14px 20px;font-size:13.5px;color:#ffe2b8;text-align:center}
+.scene{position:relative;height:var(--h,220vh)}
+.sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,.9fr);gap:28px;padding:5vh 4vw;align-items:center}
+.stage{position:relative;height:min(82vh,720px);border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px -30px rgba(0,0,0,.85);background:#0a1030}
+.stage .sv{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.1em;z-index:3;pointer-events:none}
+.hud.t{top:14px}.hud.b{bottom:14px}
+.hud span,.hud b{background:rgba(5,8,18,.58);backdrop-filter:blur(8px);padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-weight:600}
+.info{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:28px;padding:22px 24px;backdrop-filter:blur(18px);max-height:82vh;overflow:auto;scrollbar-width:thin;opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.scene.on .info{opacity:1;transform:none}
+.eyebrow{color:var(--acc);font-size:11px;letter-spacing:.24em}
+.info h2{font-size:clamp(24px,2.8vw,38px);line-height:1.1;margin:6px 0 8px;letter-spacing:-.02em}
+.lead{color:#c3d3f0;font-size:14px;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.facts small{display:block;color:var(--mut);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.facts b{font-size:13px}
+.route{position:relative;height:4px;background:rgba(255,255,255,.12);border-radius:4px;margin:6px 6px 30px}
+.route i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:4px}
+.route u{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#3a4668;border:2px solid var(--bg);text-decoration:none}
+.route u.pass{background:var(--acc)}
+.route u em{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;color:var(--mut);white-space:nowrap}
+.route u:first-of-type em{transform:none;left:-4px}.route u:last-of-type em{transform:none;left:auto;right:-4px}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.09);opacity:.34;transition:opacity .4s;font-size:13px}
+.tl li time{color:var(--mut);font-size:11.5px;padding-top:1px}
+.tl li.done{opacity:1}.tl li.now time{color:var(--acc)}.tl li.now span{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{background:rgba(255,180,84,.1);border:1px solid rgba(255,180,84,.3);border-radius:14px;padding:7px 12px;font-size:13px;font-weight:600}
+.chips small{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.chips em{display:block;font-style:normal;font-size:11px;color:var(--mut);font-weight:400}
+.note{margin-top:10px;font-size:12.5px;color:#ffd9b0;background:rgba(255,138,101,.09);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 12px 12px 0}
+.mini{position:absolute;left:14px;top:56px;width:220px;background:rgba(5,8,18,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:6px;z-index:3}
+.mini svg{width:100%;display:block}
+@media(max-width:900px){
+ .sticky{grid-template-columns:1fr;grid-template-rows:38vh minmax(0,1fr);padding:10px;gap:10px;align-items:stretch}
+ .stage{height:38vh;border-radius:22px}.info{max-height:none;padding:16px;border-radius:22px}.mini{width:150px;top:46px}
+ .facts{grid-template-columns:repeat(3,1fr)}.tl li{grid-template-columns:66px 1fr}
+}
+
+/* svg helpers */
+.win{fill:var(--win,#bcd6f5)}
+.lit{fill:#ffd27a}
+.wh{transform-box:fill-box;transform-origin:center;transform:rotate(var(--rot,0deg))}
+.bob{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-1.8px)}}
+.lg{transform-box:fill-box;transform-origin:50% 0;animation:sw .5s ease-in-out infinite alternate;animation-play-state:paused}
+.lg.b{animation-direction:alternate-reverse}
+@keyframes sw{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.hkb{animation:hb .5s ease-in-out infinite alternate;animation-play-state:paused}@keyframes hb{to{transform:translateY(-3px)}}
+.scrolling .lg,.scrolling .hkb{animation-play-state:running}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:wave 2s ease-in-out infinite alternate}
+@keyframes wave{to{transform:skewY(6deg) scaleX(.93)}}
+.rock{animation:rock 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes rock{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.wv{animation:wv 7s linear infinite}@keyframes wv{to{transform:translateX(-80px)}}
+.dust circle{animation:dust 1s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.dust circle:nth-child(2){animation-delay:.33s}.dust circle:nth-child(3){animation-delay:.66s}
+@keyframes dust{from{opacity:.55;transform:translate(0,0) scale(.5)}to{opacity:0;transform:translate(-70px,-16px) scale(2.2)}}
+.steam{animation:steam 2.4s ease-in-out infinite;transform-box:fill-box}.steam:nth-child(2){animation-delay:.8s}.steam:nth-child(3){animation-delay:1.6s}
+@keyframes steam{from{opacity:.7;transform:translateY(0)}to{opacity:0;transform:translateY(-18px)}}
+.twk{animation:tw 1.8s ease-in-out infinite alternate}
+
+/* ---------- TREK ---------- */
+.trek .sticky{display:block;padding:0}
+.trek .stage{position:absolute;inset:0;height:100%;border-radius:0;border:0;box-shadow:none}
+.t-hud{position:absolute;left:2.5vw;top:3vh;z-index:4;pointer-events:none}
+.t-hud .alt{font-size:clamp(40px,7vw,92px);font-weight:800;line-height:1;letter-spacing:-.04em;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.t-hud .alt small{font-size:.28em;font-weight:600;color:var(--acc);margin-left:6px}
+.t-hud .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.t-hud .row span{background:rgba(5,8,18,.55);backdrop-filter:blur(8px);border:1px solid var(--line);padding:5px 11px;border-radius:99px;font-size:11px;letter-spacing:.08em}
+.t-hud .where{margin-top:10px;font-size:13px;color:#dbe7ff;text-shadow:0 2px 14px #000}
+.t-card{position:absolute;right:2.5vw;top:3vh;width:min(390px,44vw);z-index:4;background:linear-gradient(160deg,rgba(8,12,26,.72),rgba(8,12,26,.5));border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:24px;padding:18px 20px;max-height:62vh;overflow:auto}
+.t-card.pop{animation:pop .7s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.t-card h3{font-size:20px;line-height:1.15;margin:4px 0 6px}
+.t-card .m{font-size:12px;color:var(--mut);margin-bottom:8px}
+.t-card ul{list-style:none;font-size:12.5px}.t-card li{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.t-card li time{color:var(--acc);font-size:11px}
+.t-card .st{margin-top:8px;font-size:12.5px;color:#cfe3ff}.t-card .nt{margin-top:8px;font-size:12px;color:#ffd9b0;border-left:3px solid var(--warn);padding-left:10px}
+.t-prof{position:absolute;left:2.5vw;right:2.5vw;bottom:2vh;z-index:4;background:rgba(5,8,18,.55);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:8px 10px 2px}
+.t-prof svg{display:block;width:100%;height:auto}
+.abc-pop{position:absolute;left:50%;top:34%;transform:translate(-50%,-30%) scale(.9);z-index:5;text-align:center;opacity:0;pointer-events:none;transition:.8s cubic-bezier(.2,.8,.2,1)}
+.abc-pop b{display:block;font-size:clamp(28px,5.5vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#ffc980);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(255,150,60,.6))}
+.abc-pop small{display:block;margin-top:8px;letter-spacing:.3em;color:var(--acc);font-size:12px}
+.at-abc .abc-pop{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.at-abc .t-card{opacity:.0;transition:.6s}
+.abcf{opacity:0;transition:1s}.at-abc .abcf{opacity:1}
+.hint{position:absolute;left:50%;bottom:calc(2vh + 150px);transform:translateX(-50%);z-index:4;font-size:11px;letter-spacing:.2em;color:var(--mut);animation:bounce 2s infinite}
+@media(max-width:900px){.t-card{top:auto;bottom:calc(2vh + 90px);right:2vw;left:2vw;width:auto;max-height:30vh;padding:12px 14px}.t-card ul li:nth-child(n+4){display:none}.t-hud .alt{font-size:46px}.hint{display:none}.abc-pop{top:26%}}
+
+/* ---------- BLOCKS ---------- */
+.blk{position:relative;padding:14vh 5vw 4vh}
+.wrap{max-width:1120px;margin:0 auto}
+.big{font-size:clamp(30px,5vw,60px);line-height:1.03;letter-spacing:-.03em;margin:8px 0 26px}
+.itin{display:grid;gap:12px}
+.day{display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 22px;transition:.3s;opacity:0;transform:translateY(26px)}
+.day.in{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+.day:hover{border-color:rgba(255,180,84,.5);background:rgba(255,180,84,.06)}
+.day .d{font-size:11px;color:var(--acc);letter-spacing:.14em}.day .d b{display:block;font-size:26px;color:#fff;letter-spacing:0}
+.day h4{font-size:17px}.day p{font-size:13px;color:var(--mut)}
+.day .tag{font-size:11.5px;color:#cfe3ff;background:rgba(127,220,255,.1);border:1px solid rgba(127,220,255,.25);padding:5px 12px;border-radius:99px;white-space:nowrap}
+@media(max-width:760px){.day{grid-template-columns:70px 1fr}.day .tag{grid-column:1/3;justify-self:start}}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
+.seg button,.step button{font:inherit;color:var(--ink);background:none;border:0;padding:8px 18px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:600}
+.seg button.on{background:var(--acc);color:#1b0f05}
+.step{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px}
+.step button{padding:4px 12px;font-size:18px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:block;overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;min-width:760px}
+.tbl th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:right;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;font-variant-numeric:tabular-nums}
+.tbl td small{display:block;color:var(--mut);font-size:11px}
+.tbl tr.g td{background:rgba(255,255,255,.05);font-weight:700;color:var(--acc2);text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.tbl tr.sum td{font-weight:800;font-size:14px;border-top:1px solid var(--line)}
+.tg{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700}.tg.E{background:rgba(110,231,168,.15);color:var(--ok)}.tg.O{background:rgba(127,220,255,.15);color:var(--acc2)}.tg.R{background:rgba(255,138,101,.15);color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.cd small{color:var(--mut);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.cd b{display:block;font-size:clamp(22px,2.6vw,32px);margin:4px 0;letter-spacing:-.02em}
+.cd p{font-size:12.5px;color:var(--mut)}
+.bars{margin:26px 0}.bar{display:grid;grid-template-columns:150px 1fr 120px;gap:12px;align-items:center;font-size:12.5px;margin:7px 0}
+.bar i{display:block;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.bar{grid-template-columns:96px 1fr 84px;font-size:11px}}
+.warnbox{background:rgba(255,138,101,.09);border:1px solid rgba(255,138,101,.4);border-radius:22px;padding:18px 22px;margin:18px 0;font-size:14px}
+.warnbox b{color:var(--warn)}
+.agreebox{background:rgba(110,231,168,.08);border:1px solid rgba(110,231,168,.4);border-radius:22px;padding:22px 24px;margin:18px 0;font-size:15px}
+.agreebox input{font:inherit;padding:12px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(340px,100%)}
+.agreebox .cta{opacity:1;animation:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ck{list-style:none}.ck li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:13.5px}
+.ck input{accent-color:var(--acc);margin-top:4px;width:16px;height:16px;flex:none}
+.ck input:checked+span{opacity:.45;text-decoration:line-through}
+.ck h4{font-size:12px;letter-spacing:.16em;color:var(--acc);text-transform:uppercase;margin:14px 0 4px}
+.prog{height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin:8px 0 14px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--acc2));transition:.4s}
+.order{counter-reset:o;list-style:none;display:grid;gap:12px}
+.order li{counter-increment:o;position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px 16px 72px}
+.order li::before{content:counter(o);position:absolute;left:20px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--acc);color:#1b0f05;font-weight:800;display:grid;place-items:center}
+.order b{display:block}.order small{color:var(--mut);font-size:12.5px}.order em{color:var(--acc);font-style:normal;font-size:12px}
+footer{padding:10vh 5vw 8vh;text-align:center;color:var(--mut);font-size:13px}
+footer b{display:block;font-size:clamp(26px,4vw,48px);color:#fff;letter-spacing:-.02em;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d9e5ff"/><stop offset="1" stop-color="#8d9fcf"/></linearGradient>
+ <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b9e4"/><stop offset=".6" stop-color="#58699b"/><stop offset="1" stop-color="#2a3560"/></linearGradient>
+ <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="alp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".95"/><stop offset=".7" stop-color="#ff6a6a" stop-opacity=".25"/><stop offset="1" stop-color="#ff6a6a" stop-opacity="0"/></linearGradient>
+ <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+</defs></svg>
+
+<div id="bar"></div>
+<nav id="dots" aria-label="Sections"></nav>
+
+<header class="hero" id="top" data-nav="Start">
+  <svg id="heroSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+  <canvas id="hsnow"></canvas>
+  <div class="hero-copy">
+    <p class="kicker mono">EXPEDITION · 8–19 FEB 2027 · 4 TRAVELLERS</p>
+    <h1 class="title" id="ttl"><span class="l">Annapurna</span><span class="l">Base Camp</span></h1>
+    <p class="sub">Bengaluru → train → flight → border → Himalaya → home. Scroll and the journey plays out.</p>
+    <div class="stats">
+      <div><b data-count="4130">0</b><small>metres at ABC</small></div>
+      <div><b data-count="12">0</b><small>days door to door</small></div>
+      <div><b data-count="4">0</b><small>trekkers</small></div>
+      <div><b id="heroBudget">…</b><small>est. total for 4</small></div>
+    </div>
+    <a class="cta" href="#s-train1">Begin the journey <i>↓</i></a>
+  </div>
+</header>
+
+<p class="notice">Planning-estimate page built from your handwritten notes and brief. Fares, train/flight timings and permit rules are <b>not live-verified</b> — items marked TBC / verify must be re-checked before you book.</p>
+
+<main id="story"></main>
+
+<section class="blk" id="itin" data-nav="Itinerary"><div class="wrap">
+  <p class="eyebrow mono" style="color:var(--acc)">THE WHOLE PLAN</p><h2 class="big">12 days, day by day</h2>
+  <div id="itinList" class="itin"></div>
+</div></section>
+
+<section class="blk" id="budget" data-nav="Budget"><div class="wrap">
+  <p class="eyebrow mono" style="color:var(--acc)">MONEY</p><h2 class="big">Budget for <span id="nTxt">4</span> people</h2>
+  <div class="ctl">
+    <div class="seg" id="curSeg"><button data-c="INR" class="on">₹ INR</button><button data-c="NPR">NPR</button></div>
+    <div class="step"><button id="nMinus">−</button><span><b id="nVal">4</b> travellers</span><button id="nPlus">+</button></div>
+    <span class="mono" style="font-size:12px;color:var(--mut)">Rate used: ₹1 = NPR 1.6 (pegged · confirm at exchange)</span>
+  </div>
+  <div class="cards" id="budCards"></div>
+  <div class="bars" id="budBars"></div>
+  <div class="tbl"><table id="budTbl"></table></div>
+  <div class="warnbox" style="margin-top:20px"><b>How to read this:</b> "pp" lines are per person; the hotel is <i>one room for all travellers, one night</i>, divided equally; trek lodge prices are per person and already include dinner and breakfast. Train Gorakhpur → Bengaluru is Sleeper class at ₹900 per person. No optional spending and no reserve is added in this plan. Permit fees assume the SAARC rate — verify.</div>
+</div></section>
+
+<section class="blk" id="safety" data-nav="Safety"><div class="wrap">
+  <p class="eyebrow mono" style="color:var(--acc)">READ BEFORE YOU GO</p><h2 class="big">Safety &amp; fallbacks</h2>
+  <div class="warnbox"><b>Biggest flag in the plan — Day 6 altitude jump.</b> Himalaya (2,920 m) → ABC (4,130 m) means sleeping <b>+1,210 m</b> higher in one day; the usual guideline above 3,000 m is about +500 m of sleeping height per day. Safer option: sleep at <b>Deurali (3,230 m)</b> or <b>MBC (3,700 m)</b> on Day 6, reach ABC next morning for sunrise, then descend — adds one night (≈ NPR 3,000–4,000 pp, estimate). Decide on the trail based on how everyone feels.</div>
+  <div class="grid2" id="safeGrid"></div>
+</div></section>
+
+<section class="blk" id="lists" data-nav="Checklists"><div class="wrap">
+  <p class="eyebrow mono" style="color:var(--acc)">PERMITS · DOCS · GEAR</p><h2 class="big">Checklists</h2>
+  <p class="mono" id="ckTxt" style="font-size:12px;color:var(--mut)"></p><div class="prog"><i id="ckBar"></i></div>
+  <div class="grid2" id="ckGrid"></div>
+</div></section>
+
+<section class="blk" id="book" data-nav="Booking order"><div class="wrap">
+  <p class="eyebrow mono" style="color:var(--acc)">WHAT TO BOOK, WHEN</p><h2 class="big">Booking order</h2>
+  <ol class="order" id="orderList"></ol>
+</div></section>
+
+<section class="blk" id="agree" data-nav="Agree"><div class="wrap">
+  <p class="eyebrow mono" style="color:var(--acc)">LAST STEP</p><h2 class="big">Are you in?</h2>
+  <div class="agreebox">
+    <p id="agTxt"></p>
+    <p style="margin-top:14px"><input id="agName" placeholder="Your name" autocomplete="name"></p>
+    <p style="margin-top:14px"><a class="cta" id="agBtn" href="#" target="_blank" rel="noopener">I agree — send on WhatsApp</a></p>
+  </div>
+</div></section>
+
+<footer><b>See you at 4,130 m.</b>Walk slow, drink water, turn back when the mountain says so — ABC will still be there.</footer>
+
+<script>
+/* =============== UTILS =============== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const mod=(a,n)=>((a%n)+n)%n;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hexv=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hexv(a),B=hexv(b);return'#'+A.map((v,i)=>Math.round(lerp(v,B[i],t)).toString(16).padStart(2,'0')).join('')};
+const SKY=[[0,'#03060f','#0a1230'],[5,'#060c22','#17224f'],[6,'#2b3470','#d9764f'],[7,'#4b86d6','#ffc48a'],[9,'#3f86de','#a8d8ff'],[13,'#2f7fdc','#9fd6ff'],[16.5,'#4388d6','#ffd9a3'],[17.8,'#3b3f86','#ff7f50'],[18.7,'#121a44','#3b2b5e'],[20,'#050b1f','#0e1838'],[24,'#03060f','#0a1230']];
+function skyAt(h){h=mod(h,24);let i=0;while(i<SKY.length-2&&h>=SKY[i+1][0])i++;const a=SKY[i],b=SKY[i+1],t=clamp((h-a[0])/(b[0]-a[0]));
+ return{top:mix(a[1],b[1],t),bot:mix(a[2],b[2],t),night:clamp((1-sm(5.2,6.8,h))+sm(17.6,19.4,h))}}
+function skyMarkup(id,W=800,H=500,hor=380){const r=rng(3);let st='';for(let i=0;i<90;i++)st+=`<circle class="tw" cx="${(r()*W)|0}" cy="${(r()*hor*.7)|0}" r="${(r()*1.4+.3).toFixed(1)}" style="animation-delay:${(r()*4).toFixed(1)}s"/>`;
+ return `<defs><linearGradient id="sk-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" data-s="top"/><stop offset="1" data-s="bot"/></linearGradient><radialGradient id="sg-${id}"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#sk-${id})"/><g data-r="stars" fill="#fff">${st}</g>
+<g data-r="sun"><circle r="${W*.1}" fill="url(#sg-${id})"/><circle r="${W*.03}" data-r="sunc" fill="#ffe2a0"/></g>
+<g data-r="moon"><circle r="${W*.05}" fill="#cfe0ff" opacity=".12"/><circle r="${W*.024}" fill="#eef3ff"/></g>`}
+function mkSky(root,W=800,hor=380){const q=s=>root.querySelector(s),top=q('stop[data-s=top]'),bot=q('stop[data-s=bot]'),stars=q('[data-r=stars]'),sun=q('g[data-r=sun]'),sunc=q('[data-r=sunc]'),moon=q('g[data-r=moon]');
+ return h=>{const k=skyAt(h);top.setAttribute('stop-color',k.top);bot.setAttribute('stop-color',k.bot);stars.style.opacity=k.night;
+  const ts=(h-6.6)/11.3;sun.style.opacity=ts>-.1&&ts<1.1?1:0;sun.setAttribute('transform',`translate(${lerp(W*.12,W*.88,ts)} ${hor-Math.sin(clamp(ts,-.1,1.1)*Math.PI)*hor*.62})`);sunc.setAttribute('fill',mix('#ffe9b0','#ff9a55',1-Math.sin(clamp(ts)*Math.PI)));
+  const tm=mod(h-18,24)/12.6;moon.style.opacity=tm<1.05?clamp(k.night*1.5):0;moon.setAttribute('transform',`translate(${lerp(W*.12,W*.88,tm)} ${hor-Math.sin(clamp(tm)*Math.PI)*hor*.6})`);return k}}
+function makeDist(a,b,N=240){const t=[0];let s=0;const sp=p=>{const v=Math.min(1,p/a,(1-p)/b);return clamp(v<1?v*v*(3-2*v):1)};for(let i=1;i<=N;i++){s+=sp(i/N)/N;t.push(s)}
+ return{d:p=>{const f=clamp(p)*N,i=Math.floor(f),j=Math.min(N,i+1);return lerp(t[i],t[j],f-i)/t[N]},v:p=>sp(clamp(p))}}
+function ridgeP(seed,w,base,amp,f=.006){const r=rng(seed),q=[r()*6,r()*6,r()*6];let d=`M0 900 L0 ${base}`;for(let x=0;x<=w;x+=18){const y=base-amp*(.5+.28*Math.sin(x*f+q[0])+.2*Math.sin(x*f*2.3+q[1])+.12*Math.sin(x*f*5.1+q[2]));d+=` L${x} ${y.toFixed(1)}`}return d+` L${w} 900Z`}
+function mtn(cx,ay,hw,by,seed,n=7){const r=rng(seed),L=[],R=[],M=[];
+ for(let i=1;i<n;i++){const t=i/n,y=ay+(by-ay)*t;L.push([cx-hw*t+(r()-.5)*hw*.12*(1-t*.3),y+(r()-.5)*(by-ay)*.06]);R.push([cx+hw*t+(r()-.5)*hw*.12,y+(r()-.5)*(by-ay)*.06]);M.push([cx+hw*.14*t+(r()-.5)*hw*.08*t,y+(r()-.5)*(by-ay)*.05])}
+ const P=a=>a.map(q=>`${q[0].toFixed(0)} ${q[1].toFixed(0)}`).join(' L '),bx=(cx+hw*.14).toFixed(0);
+ return{lit:`M${cx} ${ay} L ${P(L)} L ${cx-hw} ${by} L ${bx} ${by} L ${P([...M].reverse())} Z`,shade:`M${cx} ${ay} L ${P(M)} L ${bx} ${by} L ${cx+hw} ${by} L ${P([...R].reverse())} Z`}}
+const fmtClock=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+const person=c=>`<g><circle cy="-46" r="6" fill="#f3c9a0"/><rect x="-7" y="-39" width="14" height="22" rx="5" fill="${c}"/><rect x="-15" y="-38" width="9" height="17" rx="3" fill="#2b2f3a"/><g class="lg a"><rect x="-5" y="-18" width="4.5" height="18" rx="2" fill="#222"/></g><g class="lg b"><rect x="1" y="-18" width="4.5" height="18" rx="2" fill="#222"/></g></g>`;
+const wheel=(cx,cy,r)=>`<g transform="translate(${cx} ${cy})"><g class="wh"><circle r="${r}" fill="#15161d" stroke="#9aa3b8" stroke-width="2"/><circle r="${r*.45}" fill="#9aa3b8"/><path d="M${-r} 0H${r}M0 ${-r}V${r}" stroke="#15161d" stroke-width="2"/></g></g>`;
+
+/* =============== DATA =============== */
+const SCENES=[
+{id:'train1',type:'train',nav:'Day 1',day:'DAY 1 · MON 8 FEB',title:'Bengaluru → Hyderabad',lead:'The overnight sleeper slides off the platform — the expedition starts before you even leave Karnataka.',
+ clock:['2027-02-08T20:30','2027-02-09T07:00'],km:570,vmax:95,from:'BENGALURU',to:'HYDERABAD',sub1:'PLATFORM 1',sub2:'ARRIVAL',h:290,
+ facts:[['Departs','≈ 21:00 · TBC'],['Arrives','≈ 07:00 · TBC'],['Class','Sleeper']],
+ wps:[[0,'Bengaluru'],[.3,'Anantapur'],[.55,'Kurnool'],[.8,'Mahbubnagar'],[1,'Hyderabad']],
+ items:[[0,'19:30','Reach the station · confirm coach and berths for all 4'],[.08,'≈ 21:00','Train departs — pick a service reaching Hyderabad by ~07:00'],[.4,'night','Sleep · carry dinner from home'],[.88,'≈ 07:00','Arrive Hyderabad · freshen up, breakfast'],[.97,'≈ 08:30','Metro / cab to the airport (allow 1.5 h)']],
+ cost:[['Train SL','₹300 pp','₹1,200 for 4']],note:'IRCTC opens bookings ~60 days ahead — for 8 Feb that is around 10 Dec 2026 (verify). Route shown is typical; check your train.'},
+{id:'flight',type:'flight',nav:'Flight',day:'DAY 2 · TUE 9 FEB',title:'Hyderabad → Gorakhpur',lead:'Roughly two and a half hours in the air. Fare and timings below are placeholders until you search 9 Feb 2027.',
+ clock:['2027-02-09T10:30','2027-02-09T13:05'],km:1350,vmax:780,h:230,
+ facts:[['Take-off','≈ 10:30 · TBC'],['Landing','≈ 13:00 · TBC'],['Fare','₹4,500 pp*']],
+ wps:[[0,'HYD'],[.5,'Cruise'],[1,'GKP']],
+ items:[[0,'≈ 08:30','At the airport — check-in closes early, arrive 2 h before'],[.08,'≈ 10:30','Take-off (flight number and time TBC)'],[.45,'cruise','Cruising ≈ 35,000 ft · Himalaya visible on a clear day'],[.9,'≈ 13:00','Land at Gorakhpur'],[1,'≈ 13:30','Exit airport · taxi to Sunauli']],
+ cost:[['Flight','₹4,500 pp','₹18,000 for 4']],note:'*Your December fare (6E886) is NOT valid for February — search again. Prefer landing before ~13:30; otherwise sleep in Gorakhpur and cross next morning.'},
+{id:'road1',type:'vehicle',veh:'taxi',deco:'tree',seed:31,nav:'Border',day:'DAY 2 · TUE 9 FEB',title:'Gorakhpur → Sunauli border',lead:'About 100 km by road in 2.5–3 hours. Aim to be at the border before 17:30.',
+ clock:['2027-02-09T14:00','2027-02-09T17:00'],km:100,vmax:60,h:210,
+ facts:[['Distance','≈ 100 km'],['Time','2.5–3 h'],['Fare','₹250 pp']],
+ wps:[[0,'Gorakhpur'],[.35,'Pharenda'],[.7,'Nautanwa'],[1,'Sunauli']],
+ items:[[0,'≈ 14:00','Taxi / bus from the airport'],[.45,'≈ 15:30','Tea stop · stretch'],[.95,'≈ 17:00','Reach Sunauli · keep ID ready']],
+ cost:[['Taxi seat','₹250 pp','₹1,000 for 4']],note:'Shared seats are cheapest; a private car for 4 may cost about the same per head — compare quotes.'},
+{id:'border1',type:'border',dir:'fwd',nav:'',day:'DAY 2 · TUE 9 FEB',title:'Crossing into Nepal',lead:'Indian exit, Nepal immigration, a stamp — then dal-bhat before the night bus.',
+ clock:['2027-02-09T17:30','2027-02-09T21:45'],km:1,vmax:5,h:230,
+ facts:[['Visa','Not needed'],['ID','Passport / Voter ID'],['Nepal time','IST + 0:15']],
+ wps:[[0,'India'],[.5,'Border gate'],[1,'Nepal']],
+ items:[[0,'≈ 17:30','Indian immigration / bag check'],[.3,'≈ 18:15','Walk or rickshaw across · Nepal immigration entry'],[.55,'≈ 19:00','Change cash (INR → NPR) · optional Nepal SIM'],[.8,'≈ 20:00','Dinner — dal bhat ≈ NPR 600 pp'],[.97,'≈ 21:30','Reach bus counter · confirm 22:00 seats']],
+ cost:[['Dinner','NPR 600 pp','NPR 2,400 for 4']],note:'Carry the exact ID accepted at the land border (verify with the Nepal embassy) plus 2–4 passport photos for permits.'},
+{id:'bus1',type:'vehicle',veh:'bus',deco:'town',seed:41,nav:'Night bus',day:'DAY 2 → 3 · TUE NIGHT',title:'Sunauli → Pokhara night bus',lead:'Ten hours of mountain road in the dark. Sleep if you can — the lake is waiting.',
+ clock:['2027-02-09T22:00','2027-02-10T08:00'],km:270,vmax:50,h:260,
+ facts:[['Departs','≈ 22:00'],['Arrives','≈ 08:00'],['Fare','NPR 1,000 pp']],
+ wps:[[0,'Sunauli'],[.12,'Bhairahawa'],[.3,'Butwal'],[.52,'Tansen'],[.75,'Waling'],[1,'Pokhara']],
+ items:[[0,'≈ 22:00','Bus leaves Sunauli / Bhairahawa'],[.3,'≈ 01:00','Butwal · Siddhartha Highway climbs into the hills'],[.55,'≈ 03:30','Rest stop (hot tea, toilets)'],[.85,'≈ 06:30','First light · Annapurna range appears'],[1,'≈ 08:00','Arrive Pokhara']],
+ cost:[['Bus','NPR 1,000 pp','NPR 4,000 for 4']],note:'Keep passports and cash on you, not in the luggage hold. Wear layers — night buses get cold.'},
+{id:'pok1',type:'pokhara',nav:'Day 3',day:'DAY 3 · WED 10 FEB',title:'Pokhara — rest, gear, lake',lead:'A deliberately slow day: sleep, eat, rent gear, collect permits, watch Machapuchare turn gold on Phewa Lake.',
+ clock:['2027-02-10T08:00','2027-02-10T20:00'],km:0,vmax:0,h:260,
+ facts:[['Hotel','NPR 750 pp'],['Gear','NPR 2,500 pp'],['Permits','Pokhara NTB']],
+ items:[[0,'08:00','Arrive · check in to a budget Lakeside hotel (one room shared by all 4)'],[.12,'09:00','Breakfast, shower, sleep'],[.38,'12:30','Lunch · then gear rental (sleeping bag, down jacket, poles, spikes)'],[.55,'15:00','ACAP + TIMS permits — go before the office closes (verify hours)'],[.72,'16:30','Phewa Lake stroll'],[.88,'18:00','Early dinner · confirm jeep for 06:30'],[1,'20:00','Sleep']],
+ cost:[['Hotel','NPR 750 pp','1 night · one room for 4'],['Gear rental','NPR 2,500 pp','NPR 10,000 for 4']],note:'Rent only what you lack. Test the sleeping bag zip and check boot fit before leaving the shop.'},
+{id:'jeep',type:'vehicle',veh:'jeep',deco:'pine',seed:51,tilt:-3,nav:'Days 4–8',day:'DAY 4 · THU 11 FEB',title:'Pokhara → Jhinu by jeep',lead:'A bumpy 3-hour ride up valley roads; the trek starts where the road ends.',
+ clock:['2027-02-11T06:30','2027-02-11T09:30'],km:60,vmax:35,h:220,
+ facts:[['Departs','≈ 06:30'],['Time','≈ 3 h'],['Fare','NPR 700 pp']],
+ wps:[[0,'Pokhara'],[.25,'Hemja'],[.5,'Nayapul'],[.78,'Kimche'],[1,'Jhinu']],
+ items:[[0,'06:30','Jeep leaves (booked the evening before)'],[.5,'≈ 08:00','Nayapul checkpost · permits checked'],[1,'≈ 09:30','Jhinu — start walking']],
+ cost:[['Jeep seat','NPR 700 pp','NPR 2,800 for 4']],note:'For 4 people a reserved jeep may be more comfortable — ask the price; shared seat is the budget option.'},
+{type:'trek'},
+{id:'pok2',type:'pokhara',nav:'Day 9',day:'DAY 9 · TUE 16 FEB',title:'Buffer day in Pokhara',lead:'Your safety margin: rest, wash, return rented gear, and still catch the evening night bus.',
+ clock:['2027-02-16T09:00','2027-02-16T20:00'],km:0,vmax:0,h:230,
+ facts:[['Purpose','Buffer / rest'],['Bus','≈ 20:00'],['Gear','Return rentals']],
+ items:[[0,'09:00','Sleep in · laundry · hot shower'],[.25,'11:30','Return rented gear'],[.5,'14:00','Lakeside lunch'],[.8,'18:00','Sunset by the lake · early dinner'],[1,'≈ 19:30','To the bus park · board 20:00 bus']],
+ cost:[],note:'If the trek ran a day late, this is the day that absorbs it — the return bus and train are not moved.'},
+{id:'bus2',type:'vehicle',veh:'bus',deco:'town',seed:61,nav:'Return',day:'DAY 9 → 10 · TUE NIGHT',title:'Pokhara → Sunauli night bus',lead:'Same highway, opposite direction. Arrive before sunrise with time to spare.',
+ clock:['2027-02-16T20:00','2027-02-17T05:30'],km:270,vmax:50,h:250,
+ facts:[['Departs','≈ 20:00'],['Arrives','≈ 05:30'],['Fare','NPR 1,000 pp']],
+ wps:[[0,'Pokhara'],[.25,'Waling'],[.5,'Tansen'],[.75,'Butwal'],[.9,'Bhairahawa'],[1,'Sunauli']],
+ items:[[0,'≈ 20:00','Bus leaves Pokhara'],[.5,'≈ 00:30','Mid-way tea stop'],[1,'≈ 05:30','Arrive Sunauli · wait for daylight if needed']],
+ cost:[['Bus','NPR 1,000 pp','NPR 4,000 for 4']],note:'Book the seats on Day 8 evening or Day 9 morning.'},
+{id:'border2',type:'border',dir:'rev',nav:'',day:'DAY 10 · WED 17 FEB',title:'Back across the border',lead:'Nepal exit, Indian immigration — and chai on the Indian side.',
+ clock:['2027-02-17T05:30','2027-02-17T08:30'],km:1,vmax:5,h:210,
+ facts:[['Exit','Nepal immigration'],['Entry','India immigration'],['Time','≈ 1–2 h']],
+ wps:[[0,'Nepal'],[.5,'Border gate'],[1,'India']],
+ items:[[0,'≈ 05:30','Nepal exit formalities'],[.4,'≈ 06:30','Walk across · Indian immigration'],[.8,'≈ 07:30','Chai · change leftover NPR'],[1,'≈ 08:30','Taxi to Gorakhpur']],
+ cost:[['Chai & snack','₹100 pp','']],note:'Spend or change leftover NPR here — Indian banks give poor rates.'},
+{id:'road2',type:'vehicle',veh:'taxi',deco:'tree',seed:71,nav:'',day:'DAY 10 · WED 17 FEB',title:'Sunauli → Gorakhpur',lead:'Morning drive back through the plains — hours of buffer before the train.',
+ clock:['2027-02-17T08:30','2027-02-17T11:30'],km:100,vmax:60,h:200,
+ facts:[['Distance','≈ 100 km'],['Time','2.5–3 h'],['Fare','₹250 pp']],
+ wps:[[0,'Sunauli'],[.3,'Nautanwa'],[.65,'Pharenda'],[1,'Gorakhpur']],
+ items:[[0,'≈ 08:30','Depart Sunauli'],[1,'≈ 11:30','Reach Gorakhpur · lunch · rest']],
+ cost:[['Taxi seat','₹250 pp','₹1,000 for 4']],note:'About 4 hours of slack before the evening train. If anything slips, sleep in Gorakhpur and take the next day\'s train.'},
+{id:'train2',type:'train',nav:'Home',day:'DAY 10 → 12 · WED–FRI',title:'Gorakhpur → Bengaluru',lead:'Two nights on the rails to carry the mountains home.',
+ clock:['2027-02-17T16:00','2027-02-19T22:00'],km:2400,vmax:90,from:'GORAKHPUR',to:'BENGALURU',sub1:'JUNCTION',sub2:'HOME',h:330,
+ facts:[['Departs','≈ 16:00 · TBC'],['Arrives','≈ 22:00 Fri · TBC'],['Fare','₹900 pp · Sleeper']],
+ wps:[[0,'Gorakhpur'],[.25,'Itarsi'],[.5,'Nagpur'],[.75,'Vijayawada'],[1,'Bengaluru']],
+ items:[[0,'≈ 15:00','At the station · board (train and timings TBC)'],[.1,'≈ 16:00','Train leaves Gorakhpur'],[.4,'Thu 18 Feb','Full day on board'],[.75,'Fri 19 Feb','Last morning — south of Vijayawada'],[1,'≈ 22:00','Arrive Bengaluru']],
+ cost:[['Train · Sleeper class','₹900 pp','₹3,600 for 4']],note:'Sleeper-class fare ₹900 per person (as given by you — confirm on IRCTC when booking). Your notes had a Tuesday-night arrival; with the buffer day it is Friday 19 Feb. Reservations open ~60 days ahead (≈ 19 Dec 2026 for 17 Feb — verify).'}
+];
+
+const RATE=1.6;
+const DAYS=[
+{n:1,d:'Mon 8 Feb',t:'Bengaluru → Hyderabad',p:'Overnight sleeper train, ≈ 21:00 → ≈ 07:00.',tag:'Night: train'},
+{n:2,d:'Tue 9 Feb',t:'Hyderabad → Gorakhpur → Sunauli → night bus',p:'Flight ≈ 10:30, taxi to the border by 17:30, dinner, bus at 22:00.',tag:'Night: bus'},
+{n:3,d:'Wed 10 Feb',t:'Pokhara — rest, gear, permits',p:'Arrive 08:00. Hotel (one room for 4), gear rental, ACAP + TIMS, Phewa Lake.',tag:'Hotel Pokhara'},
+{n:4,d:'Thu 11 Feb',t:'Jhinu → Chhomrong → Lower Sinuwa',p:'Jeep 06:30. ≈ 7 h walking. Fallback: sleep Chhomrong.',tag:'Lower Sinuwa · NPR 1,200'},
+{n:5,d:'Fri 12 Feb',t:'Lower Sinuwa → Bamboo → Dovan → Himalaya',p:'≈ 8 h walking, lunch at Bamboo. Leave Dovan by 14:30.',tag:'Himalaya · NPR 1,700'},
+{n:6,d:'Sat 13 Feb',t:'Himalaya → Deurali → MBC → ABC',p:'≈ 7 h. Reach ABC ≈ 14:30. Altitude flag — see Safety.',tag:'ABC · NPR 2,300'},
+{n:7,d:'Sun 14 Feb',t:'ABC sunrise → Upper Sinuwa',p:'Leave 07:15. Checkpoint Bamboo 14:15, else sleep there.',tag:'Sinuwa · NPR 1,200'},
+{n:8,d:'Mon 15 Feb',t:'Sinuwa → Chhomrong → Jhinu → Pokhara',p:'Walk 07:30, jeep ≈ 12:15, back ≈ 17:00.',tag:'Hotel Pokhara'},
+{n:9,d:'Tue 16 Feb',t:'Buffer day · night bus',p:'Rest, return gear, bus ≈ 20:00.',tag:'Night: bus'},
+{n:10,d:'Wed 17 Feb',t:'Sunauli → Gorakhpur → evening train',p:'Border 05:30, Gorakhpur ≈ 11:30, train ≈ 16:00.',tag:'Night: train'},
+{n:11,d:'Thu 18 Feb',t:'On the train',p:'A full day on board.',tag:'Night: train'},
+{n:12,d:'Fri 19 Feb',t:'Arrive Bengaluru',p:'≈ 22:00 (TBC from timetable).',tag:'Home'}];
+
+const ITEMS=[
+{g:'India legs',n:'Train · Bengaluru → Hyderabad (SL)',c:'INR',a:300,t:'E',note:'From your notes'},
+{g:'India legs',n:'Flight · Hyderabad → Gorakhpur',c:'INR',a:4500,t:'E',note:'Dec estimate — re-check for 9 Feb'},
+{g:'India legs',n:'Taxi/bus · Gorakhpur → Sunauli',c:'INR',a:250,t:'E',note:'Shared seat'},
+{g:'India legs',n:'Food on India travel days',c:'INR',a:800,t:'E',note:'Estimate'},
+{g:'India legs',n:'Taxi/bus · Sunauli → Gorakhpur',c:'INR',a:250,t:'E',note:'Estimate'},
+{g:'India legs',n:'Train · Gorakhpur → Bengaluru (Sleeper class)',c:'INR',a:900,t:'E',note:'Sleeper ₹900 pp · confirm on IRCTC'},
+{g:'India legs',n:'Travel + trek insurance (to 4,500 m)',c:'INR',a:700,t:'E',note:'Estimate · must cover rescue'},
+{g:'Nepal transport',n:'Night bus · Sunauli → Pokhara',c:'NPR',a:1000,t:'E',note:'From your notes'},
+{g:'Nepal transport',n:'Dinner at Sunauli',c:'NPR',a:600,t:'E',note:'Estimate'},
+{g:'Nepal transport',n:'Jeep · Pokhara → Jhinu',c:'NPR',a:700,t:'E',note:'Your note · shared seat'},
+{g:'Nepal transport',n:'Jeep · Jhinu → Pokhara',c:'NPR',a:700,t:'E',note:'Assumed same as outbound'},
+{g:'Nepal transport',n:'Night bus · Pokhara → Sunauli',c:'NPR',a:1000,t:'E',note:'Assumed same as outbound'},
+{g:'Pokhara',n:'Budget hotel · 1 night, one room shared by 4',c:'NPR',a:3000,b:'room',nights:1,t:'E',note:'NPR 3,000 for one room (4 sharing) · estimate'},
+{g:'Pokhara',n:'Food in Pokhara (≈ 3 meals)',c:'NPR',a:2000,t:'E',note:'Estimate'},
+{g:'Pokhara',n:'Trek gear rental',c:'NPR',a:2500,t:'E',note:'From your notes'},
+{g:'Pokhara',n:'ACAP + TIMS (SAARC rate)',c:'NPR',a:800,t:'E',note:'Verify current fee and rules'},
+{g:'Trek lodging',n:'Lower Sinuwa lodge (dinner + breakfast incl.)',c:'NPR',a:1200,t:'E',note:'Your note'},
+{g:'Trek lodging',n:'Himalaya lodge (dinner + breakfast incl.)',c:'NPR',a:1700,t:'E',note:'Your note'},
+{g:'Trek lodging',n:'ABC lodge (dinner + breakfast incl.)',c:'NPR',a:2300,t:'E',note:'Your note · "for 1 person"'},
+{g:'Trek lodging',n:'Upper Sinuwa lodge (dinner + breakfast incl.)',c:'NPR',a:1200,t:'E',note:'Your note'},
+{g:'Trek food',n:'Lunch · Bamboo (up)',c:'NPR',a:600,t:'E',note:'Your note'},
+{g:'Trek food',n:'Lunch · MBC',c:'NPR',a:750,t:'E',note:'Your note'},
+{g:'Trek food',n:'Lunches ×3 · Chhomrong, Bamboo (down), Jhinu',c:'NPR',a:1950,t:'E',note:'3 × NPR 650'}];
+
+const TW=[['Jhinu',1780,'2027-02-11T09:30'],['Chhomrong',2170,'2027-02-11T13:30'],['Chhomrong',2170,'2027-02-11T14:00','rest'],['Lower Sinuwa',2300,'2027-02-11T17:00'],['Lower Sinuwa',2300,'2027-02-12T07:30','night'],['Upper Sinuwa',2360,'2027-02-12T10:00'],['Bamboo',2335,'2027-02-12T12:00'],['Bamboo',2335,'2027-02-12T13:00','rest'],['Dovan',2600,'2027-02-12T14:20'],['Himalaya',2920,'2027-02-12T16:45'],['Himalaya',2920,'2027-02-13T06:30','night'],['Deurali',3230,'2027-02-13T08:30'],['MBC',3700,'2027-02-13T10:50'],['MBC',3700,'2027-02-13T11:50','rest'],['ABC',4130,'2027-02-13T14:30'],['ABC',4130,'2027-02-14T07:15','night'],['MBC',3700,'2027-02-14T08:30'],['Deurali',3230,'2027-02-14T09:30'],['Himalaya',2920,'2027-02-14T10:45'],['Dovan',2600,'2027-02-14T12:00'],['Bamboo',2335,'2027-02-14T13:15'],['Bamboo',2335,'2027-02-14T14:00','rest'],['Upper Sinuwa',2360,'2027-02-14T16:15'],['Upper Sinuwa',2360,'2027-02-15T07:30','night'],['Chhomrong',2170,'2027-02-15T09:30'],['Jhinu',1780,'2027-02-15T11:15'],['Jhinu',1780,'2027-02-15T12:15','rest'],['Pokhara',822,'2027-02-15T17:00','jeep']];
+const TD={
+'02-11':{h:'DAY 4 · THU 11 FEB',t:'Jhinu → Chhomrong → Lower Sinuwa',m:'≈ 7 h walking · ≈ 10 km · many stone steps',r:[['09:30','Start from Jhinu'],['13:30','Chhomrong · ACAP check · lunch ≈ NPR 650'],['14:00','Leave for Lower Sinuwa'],['17:00','Arrive Lower Sinuwa (sunset ≈ 17:55)']],s:'Stay: Lower Sinuwa · NPR 1,200 pp (dinner + breakfast incl.)',n:'Tight for February daylight. If you reach Chhomrong after 14:30, sleep there instead.'},
+'02-12':{h:'DAY 5 · FRI 12 FEB',t:'Lower Sinuwa → Bamboo → Dovan → Himalaya',m:'≈ 8 h walking · ≈ 11 km · bamboo forest',r:[['07:30','Leave Lower Sinuwa'],['10:00','Upper Sinuwa · water refill'],['12:00','Bamboo · lunch NPR 600'],['14:20','Dovan'],['16:45','Himalaya · dinner + breakfast included']],s:'Stay: Himalaya · NPR 1,700 pp',n:'Avalanche-prone ground starts after Dovan. Ask lodge owners about the slopes; leave Dovan by 14:30.'},
+'02-13':{h:'DAY 6 · SAT 13 FEB',t:'Himalaya → Deurali → MBC → ABC',m:'≈ 7 h walking · ≈ 11 km · +1,210 m sleeping height',r:[['06:30','Leave Himalaya'],['08:30','Deurali'],['10:50','MBC · lunch NPR 750'],['11:50','Continue to ABC'],['14:30','ABC — arrive in daylight']],s:'Stay: ABC · NPR 2,300 pp (dinner + breakfast incl.)',n:'Altitude flag: consider sleeping at MBC and going up for sunrise instead. No one goes higher with a worsening headache.'},
+'02-14':{h:'DAY 7 · SUN 14 FEB',t:'ABC sunrise → Upper Sinuwa',m:'≈ 8.5 h walking · ≈ 22 km · −1,770 m',r:[['06:30','Sunrise at ABC · breakfast'],['07:15','Start descent'],['10:45','Himalaya'],['13:15','Bamboo · lunch'],['16:15','Upper Sinuwa']],s:'Stay: Upper Sinuwa · NPR 1,200 pp',n:'Checkpoint: if you are not leaving Bamboo by 14:30, sleep at Bamboo. Do not walk after dark.'},
+'02-15':{h:'DAY 8 · MON 15 FEB',t:'Sinuwa → Chhomrong → Jhinu → Pokhara',m:'≈ 4 h walking · ≈ 8 km, then ≈ 4.5 h jeep',r:[['07:30','Leave Sinuwa'],['09:30','Chhomrong'],['11:15','Jhinu · lunch'],['12:15','Jeep to Pokhara'],['≈ 17:00','Hotel in Pokhara']],s:'Stay: Pokhara hotel (not in the budget — see Budget notes)',n:'Ask the lodge to line up the return jeep the evening before.'}};
+
+/* =============== BUILDERS =============== */
+/* ---- TRAIN ---- */
+function trainB(s){const id=s.id,r=rng(11);let city='',x=0;
+ while(x<3400){const w=18+r()*38|0,h=26+r()*90|0;city+=`<rect x="${x}" y="${352-h}" width="${w}" height="${h}"/>`;for(let k=0;k<(h/15|0);k++)if(r()>.5)city+=`<rect class="lit" x="${(x+4+r()*(w-12))|0}" y="${352-h+6+k*15}" width="4" height="5"/>`;x+=w+3}
+ let sl='',poles='',sp='';for(let i=0;i<32;i++)sl+=`<rect x="${i*40}" y="447" width="16" height="8" rx="2"/>`;
+ for(let i=0;i<8;i++)poles+=`<g transform="translate(${i*220} 0)"><rect x="0" y="318" width="4" height="126"/><rect x="-26" y="324" width="56" height="3"/></g>`;
+ for(let i=0;i<6;i++)sp+=`<line x1="${i*210}" y1="${330+i*18}" x2="${i*210+90}" y2="${330+i*18}" stroke="#fff" stroke-width="1.5" opacity=".5"/>`;
+ const coach=x=>{let w='';for(let i=0;i<7;i++)w+=`<rect class="win" x="${x+14+i*22}" y="384" width="14" height="14" rx="2"/>`;return `<g><rect x="${x}" y="376" width="168" height="48" rx="7" fill="#2b58c7"/><rect x="${x}" y="408" width="168" height="5" fill="#f4f7ff"/><rect x="${x}" y="402" width="168" height="2" fill="#ffb454"/>${w}<rect x="${x+2}" y="424" width="164" height="6" fill="#161a2c"/>${wheel(x+26,434,8)}${wheel(x+142,434,8)}</g>`};
+ const eng=`<g><path d="M640 376 H760 Q790 376 800 400 L806 424 H640Z" fill="#e8ecf7"/><rect x="640" y="404" width="166" height="6" fill="#2b58c7"/><path d="M768 382 H778 Q790 384 796 400 H768Z" fill="#1d2744"/><circle cx="803" cy="414" r="4" fill="#fff6c0"/><path data-r="beam" d="M806 414 L1100 380 L1100 450Z" fill="url(#beam)"/><path d="M705 376 L720 334 M735 376 L720 334 M706 334 H736" stroke="#9aa3c0" stroke-width="2" fill="none"/><rect x="640" y="424" width="166" height="6" fill="#161a2c"/>${wheel(680,434,8)}${wheel(760,434,8)}</g>`;
+ const plat=(name,sub)=>`<rect x="-200" y="404" width="1500" height="16" fill="#3a3f55"/><rect x="-200" y="420" width="1500" height="30" fill="#1b1e2e"/><path d="M-200 240 H1300 V262 H-200Z" fill="#242a45"/>${[0,300,600,900,1200].map(x=>`<rect x="${x}" y="262" width="8" height="142" fill="#2e3555"/>`).join('')}${[150,450,750,1050].map(x=>`<ellipse cx="${x}" cy="276" rx="10" ry="5" fill="#ffd88a"/><ellipse cx="${x}" cy="290" rx="50" ry="26" fill="#ffd88a" opacity=".09"/>`).join('')}<g transform="translate(240 292)"><rect width="270" height="52" rx="6" fill="#0f2a6b" stroke="#ffd88a" stroke-width="2"/><text x="135" y="23" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" font-family="Sora,sans-serif">${name}</text><text x="135" y="41" text-anchor="middle" fill="#ffd88a" font-size="11" font-family="JetBrains Mono,monospace">${sub}</text></g>`;
+ const svg=`${skyMarkup(id)}<g data-r="far"><path d="${ridgeP(5,4200,300,100,.005)}" fill="#1a2350" opacity=".7"/></g><g data-r="city" fill="#0b1030" opacity=".92"><g transform="translate(0 0)">${city}</g></g><g data-r="mid"><path d="${ridgeP(9,4200,372,60,.009)}" fill="#0d1436"/></g><rect data-r="shade" width="800" height="500" fill="#020512" opacity="0"/>
+ <g data-r="p1">${plat(s.from+(s.id==='train1'?' CITY JN':' JN'),s.sub1)}</g><g data-r="p2">${plat(s.to,s.sub2)}</g>
+ <line x1="0" y1="334" x2="800" y2="334" stroke="#2a3050" stroke-width="1.5"/><g data-r="poles" fill="#2a3050">${poles}</g>
+ <rect y="444" width="800" height="60" fill="#14161f"/><g data-r="sl" fill="#2a2a34">${sl}</g><rect y="441" width="800" height="3" fill="#9aa3c0"/>
+ <g data-r="train">${[0,1,2,3].map(i=>coach(-40+i*170)).join('')}${eng}</g><g data-r="speed">${sp}${sp.replace(/translate/g,'translate')}</g>`;
+ return{svg,init(root,s){const q=k=>root.querySelector(`[data-r=${k}]`),sky=mkSky(root),dist=makeDist(.22,.22),far=q('far'),city=q('city'),mid=q('mid'),p1=q('p1'),p2=q('p2'),poles=q('poles'),sl=q('sl'),tr=q('train'),spd=q('speed'),shade=q('shade');
+  return(p,h)=>{const D=dist.d(p),V=dist.v(p),k=sky(h);shade.setAttribute('opacity',k.night*.5);root.style.setProperty('--win',k.night>.35?'#ffd88a':'#bcd6f5');
+   far.style.transform=`translateX(${-D*500}px)`;city.style.transform=`translateX(${-D*1800}px)`;mid.style.transform=`translateX(${-D*3000}px)`;
+   p1.style.transform=`translateX(${-D*9000}px)`;p2.style.transform=`translateX(${(1-D)*9000}px)`;
+   poles.style.transform=`translateX(${-mod(D*16000,220)}px)`;sl.style.transform=`translateX(${-mod(D*16000,40)}px)`;
+   root.style.setProperty('--rot',mod(D*16000/8*57.3,360)+'deg');tr.style.transform=`translateY(${Math.sin(D*900)*.9*V}px)`;
+   spd.style.opacity=V*.6;spd.style.transform=`translateX(${-mod(D*30000,420)}px)`;return V}}}}
+/* ---- FLIGHT ---- */
+function flightB(s){const id=s.id,r=rng(21);
+ const cloud=(x,y,sc)=>`<g transform="translate(${x} ${y}) scale(${sc})" fill="#fff"><ellipse rx="60" ry="18"/><ellipse cx="-30" cy="-12" rx="32" ry="20"/><ellipse cx="14" cy="-18" rx="38" ry="24"/><ellipse cx="46" cy="-4" rx="30" ry="16"/></g>`;
+ const layer=(n,y0,y1,a,b,op)=>{let o='';for(let i=0;i<n;i++)o+=cloud((r()*2800)|0,y0+r()*(y1-y0),a+r()*(b-a));return `<g opacity="${op}">${o}</g>`};
+ let gr='',gx=0;const cols=['#6f9c4f','#8fb35e','#b8a85a','#5f8a46','#a7b86a'];while(gx<4000){const w=60+r()*140|0;gr+=`<rect x="${gx}" y="410" width="${w}" height="90" fill="${cols[(r()*5)|0]}" stroke="#4d7a38" stroke-width="1"/>`;gx+=w}
+ const svg=`${skyMarkup(id)}<g data-r="cH">${layer(9,60,250,.55,1.1,.8)}</g>
+ <g data-r="gnd"><rect x="-300" y="406" width="4600" height="100" fill="#79a257"/>${gr}<rect x="-200" y="404" width="1000" height="10" fill="#444b58"/><path d="M-200 409 H800" stroke="#fff" stroke-width="2" stroke-dasharray="26 18"/><rect x="520" y="352" width="130" height="52" fill="#d7dde8"/><rect x="520" y="344" width="130" height="10" fill="#2a4fd0"/>${[0,1,2,3,4,5].map(i=>`<rect x="${530+i*20}" y="364" width="12" height="14" fill="#1d2744"/>`).join('')}<rect x="680" y="330" width="14" height="74" fill="#b9c2d6"/><rect x="674" y="318" width="26" height="14" fill="#2a4fd0"/></g>
+ <g data-r="cL">${layer(8,330,430,.8,1.7,.96)}</g>
+ <g data-r="plane"><g data-r="trail" opacity="0"><rect x="-700" y="-4" width="620" height="2.4" fill="#fff" opacity=".6"/><rect x="-700" y="3" width="620" height="2.4" fill="#fff" opacity=".45"/></g>
+  <path d="M-85 -4 L-112 -52 L-92 -52 L-52 -8Z" fill="#2a4fd0"/><path d="M-92 0 C-92 -14 -62 -20 -20 -20 L60 -18 C95 -14 112 -6 114 0 C110 10 92 16 60 16 L-60 16 C-85 16 -92 8 -92 0Z" fill="#f4f7ff"/><rect x="-90" y="2" width="200" height="4" fill="#2a4fd0" opacity=".85"/>
+  ${[...Array(12)].map((_,i)=>`<circle cx="${-60+i*11}" cy="-8" r="2.2" fill="#2a3a63"/>`).join('')}<path d="M72 -14 Q95 -13 104 -5 L72 -5Z" fill="#1d2744"/>
+  <path d="M-12 6 L-52 42 L-30 42 L34 8Z" fill="#cdd7ec"/><ellipse cx="2" cy="22" rx="18" ry="7" fill="#9aa8c4"/>
+  <g data-r="gear"><rect x="-30" y="16" width="3" height="14" fill="#444"/><circle cx="-28" cy="32" r="5" fill="#111"/><rect x="66" y="16" width="3" height="12" fill="#444"/><circle cx="68" cy="30" r="4" fill="#111"/></g></g>`;
+ const extra=`<div class="mini"><svg viewBox="0 0 240 130"><rect width="240" height="130" rx="10" fill="#0b1636"/>${[...Array(5)].map((_,i)=>`<path d="M0 ${25+i*25}H240" stroke="#fff" opacity=".05"/>`).join('')}<path id="rt" d="M34 104 Q96 30 206 26" fill="none" stroke="#ffb454" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/><path data-r="rtd" d="M34 104 Q96 30 206 26" fill="none" stroke="#ffb454" stroke-width="2.5"/><circle cx="34" cy="104" r="4" fill="#7fdcff"/><circle cx="206" cy="26" r="4" fill="#7fdcff"/><text x="40" y="120" fill="#cfe0ff" font-size="10" font-family="JetBrains Mono,monospace">HYD</text><text x="180" y="18" fill="#cfe0ff" font-size="10" font-family="JetBrains Mono,monospace">GKP</text><g data-r="mp"><path d="M-6 -5 L9 0 L-6 5 L-3 0Z" fill="#fff"/></g></svg></div>`;
+ return{svg,extra,init(root,s){const q=k=>root.querySelector(`[data-r=${k}]`),sky=mkSky(root),dist=makeDist(.1,.1),pl=q('plane'),g=q('gnd'),cH=q('cH'),cL=q('cL'),gear=q('gear'),tr=q('trail'),mp=q('mp'),rtd=q('rtd'),rt=root.querySelector('#rt'),L=rt.getTotalLength();rtd.style.strokeDasharray=L;
+  const alt=p=>sm(0,.2,p)*(1-sm(.78,1,p));
+  return(p,h)=>{sky(h);const D=dist.d(p),V=dist.v(p),a=alt(p),da=alt(p+.01)-alt(p-.01),ang=-clamp(da*220,-14,14);
+   pl.setAttribute('transform',`translate(360 ${lerp(392,190,a)}) rotate(${ang})`);g.style.transform=`translate(${-D*9000}px,${a*340}px)`;
+   cH.style.transform=`translateX(${-D*2400}px)`;cL.style.transform=`translate(${-D*5200}px,${(1-a)*190}px)`;
+   gear.style.opacity=clamp(1-sm(.03,.1,p)+sm(.88,.95,p));tr.setAttribute('opacity',sm(.15,.3,p)*(1-sm(.75,.85,p))*.9);
+   const pt=rt.getPointAtLength(L*p),pt2=rt.getPointAtLength(Math.min(L,L*p+2));mp.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*57.3})`);rtd.style.strokeDashoffset=L*(1-p);
+   return `${Math.round(a*350)*100} ft · ${Math.round(V*780)} km/h`}}}}
+/* ---- VEHICLE (taxi / bus / jeep) ---- */
+function vehB(s){const id=s.id,r=rng(s.seed);
+ const tile=(kind,seed)=>{const q=rng(seed);let o='';for(let i=0;i<14;i++){const x=i*57+q()*20,h=26+q()*34;
+  if(kind==='pine')o+=`<path d="M${x} 392 l-${h*.3} 0 l${h*.3} -${h*1.3} l${h*.3} ${h*1.3}z"/>`;
+  else if(kind==='tree')o+=`<rect x="${x}" y="${392-h*.5}" width="3" height="${h*.5}"/><circle cx="${x+1.5}" cy="${392-h*.65}" r="${h*.35}"/>`;
+  else{o+=`<rect x="${x-8}" y="${392-h}" width="${22+q()*10}" height="${h}"/><rect class="lit" x="${x-3}" y="${392-h+6}" width="4" height="5"/><rect class="lit" x="${x+6}" y="${392-h+14}" width="4" height="5"/>`}}return o};
+ const dk=tile(s.deco,s.seed+3);let dash='';for(let i=0;i<12;i++)dash+=`<rect x="${i*100}" y="445" width="52" height="5" fill="#e8e8e8" opacity=".8"/>`;
+ let veh='';
+ if(s.veh==='taxi')veh=`<path d="M0 -14 Q0 -30 20 -34 L52 -42 Q72 -66 104 -66 L146 -66 Q172 -66 186 -42 L212 -36 Q226 -32 226 -16 L226 -8 L0 -8Z" fill="#f5b800"/><path d="M66 -42 Q80 -60 104 -60 L120 -60 L120 -42Z M128 -60 L146 -60 Q162 -60 174 -42 L128 -42Z" class="win"/><rect x="104" y="-74" width="30" height="8" rx="2" fill="#fff"/><text x="119" y="-67.5" font-size="6" text-anchor="middle" fill="#111" font-weight="700">TAXI</text><ellipse cx="222" cy="-24" rx="5" ry="4" fill="#fff6c0"/><path data-r="beam" d="M226 -24 L640 -90 L640 40Z" fill="url(#beam)"/>${wheel(48,-15,15)}${wheel(178,-15,15)}`;
+ else if(s.veh==='bus')veh=`<rect x="-70" y="-100" width="320" height="88" rx="14" fill="#d9413f"/><rect x="-70" y="-42" width="320" height="8" fill="#fff" opacity=".85"/><rect x="-70" y="-32" width="320" height="20" fill="#7a1f24"/>${[...Array(8)].map((_,i)=>`<rect class="win" x="${-56+i*30}" y="-90" width="22" height="30" rx="3"/>`).join('')}<path d="M218 -92 H238 Q248 -92 248 -82 V-52 H218Z" class="win"/><rect x="-40" y="-118" width="46" height="18" rx="5" fill="#8a5a2b"/><rect x="14" y="-112" width="36" height="12" rx="4" fill="#2c6bd8"/><text x="-52" y="-48" font-size="9" fill="#fff" font-weight="700" font-family="Sora,sans-serif">SUPER DELUXE · NIGHT SERVICE</text><ellipse cx="246" cy="-26" rx="5" ry="5" fill="#fff6c0"/><path data-r="beam" d="M250 -26 L690 -96 L690 44Z" fill="url(#beam)"/>${wheel(10,-16,16)}${wheel(190,-16,16)}`;
+ else veh=`<g class="dust" fill="#c9b79c"><circle cx="-18" cy="-10" r="9"/><circle cx="-18" cy="-10" r="9"/><circle cx="-18" cy="-10" r="9"/></g><path d="M-6 -26 L-6 -58 L40 -62 L62 -96 L152 -96 L172 -62 L222 -56 L226 -26Z" fill="#e9eef5"/><rect x="-6" y="-46" width="232" height="6" fill="#2b6fd6"/><path d="M68 -64 L80 -90 L120 -90 L120 -64Z M128 -64 L128 -90 L148 -90 L162 -64Z" class="win"/><path d="M58 -100 H158" stroke="#333" stroke-width="3"/><rect x="66" y="-122" width="40" height="22" rx="5" fill="#ff8a3d"/><rect x="112" y="-114" width="36" height="14" rx="4" fill="#2c6bd8"/><circle cx="-12" cy="-52" r="16" fill="#1b1c22"/><ellipse cx="222" cy="-40" rx="5" ry="5" fill="#fff6c0"/><path data-r="beam" d="M226 -40 L640 -100 L640 20Z" fill="url(#beam)"/>${wheel(40,-19,19)}${wheel(180,-19,19)}`;
+ let snow='';if(s.deco==='pine'){for(let i=0;i<5;i++){const m=mtn(80+i*190+r()*30,150+r()*60,150,330,s.seed+i,5);snow+=`<path d="${m.lit}" fill="url(#gl)"/><path d="${m.shade}" fill="url(#gs)"/>`}}
+ const svg=`<g data-r="world">${skyMarkup(id)}<g data-r="far">${snow}<path d="${ridgeP(s.seed+1,4200,300,100,.005)}" fill="${s.deco==='pine'?'#4d6f78':'#2b3a68'}" opacity=".85"/></g><g data-r="mid"><path d="${ridgeP(s.seed+2,4200,360,70,.009)}" fill="${s.deco==='pine'?'#3a6a4e':'#26335e'}"/></g><rect data-r="shade" width="800" height="500" fill="#020512" opacity="0"/>
+ <g data-r="deco" fill="${s.deco==='pine'?'#1e4a35':'#1a2542'}"><g>${dk}</g><g transform="translate(800 0)">${dk}</g></g><rect y="392" width="800" height="110" fill="#1b1d27"/><rect y="392" width="800" height="3" fill="#4b4f60"/><g data-r="dash">${dash}</g>
+ <g transform="translate(250 442)"><g class="bob">${veh}</g></g></g>`;
+ return{svg,init(root,s){const q=k=>root.querySelector(`[data-r=${k}]`),sky=mkSky(root),dist=makeDist(.06,.06),far=q('far'),mid=q('mid'),deco=q('deco'),dash=q('dash'),shade=q('shade'),world=q('world'),beam=$$('[data-r=beam]',root);
+  if(s.tilt)world.style.cssText=`transform:rotate(${s.tilt}deg) scale(1.12);transform-origin:400px 300px`;
+  return(p,h)=>{const D=dist.d(p),V=dist.v(p),k=sky(h);shade.setAttribute('opacity',k.night*.5);root.style.setProperty('--win',k.night>.35?'#ffd88a':'#a9c8ee');
+   far.style.transform=`translateX(${-D*350}px)`;mid.style.transform=`translateX(${-D*900}px)`;deco.style.transform=`translateX(${-mod(D*4200,800)}px)`;dash.style.transform=`translateX(${-mod(D*9000,100)}px)`;
+   beam.forEach(b=>b.style.opacity=.12+k.night*.88);root.style.setProperty('--rot',mod(D*9000/15*57.3,360)+'deg');return V}}}}
+/* ---- BORDER ---- */
+function borderB(s){const id=s.id,rev=s.dir==='rev';let lights='';for(let i=0;i<22;i++)lights+=`<circle cx="${70+i*30}" cy="${372+Math.sin(i)*4}" r="2.6" fill="${['#ff6b6b','#ffd166','#7fdcff','#6ee7a8'][i%4]}" class="twk" style="animation-delay:${(i*.17)%2}s"/>`;
+ const cols=['#2d7dd2','#ff8a3d','#6ee7a8','#e0555a'];
+ const svg=`${skyMarkup(id)}<path d="${ridgeP(81,1000,300,70,.01)}" transform="translate(0 20)" fill="#243061" opacity=".7"/><rect data-r="shade" width="800" height="500" fill="#020512" opacity="0"/>
+ <rect y="392" width="800" height="110" fill="#23262f"/><rect y="392" width="800" height="3" fill="#4b4f60"/><path d="M0 455 H800" stroke="#e8e8e8" stroke-width="3" stroke-dasharray="40 30" opacity=".5"/>
+ <g><rect x="40" y="330" width="170" height="62" fill="#37426b"/><rect x="40" y="322" width="170" height="10" fill="#222b4d"/><text x="125" y="352" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Sora,sans-serif">INDIA · SONAULI</text><text x="125" y="366" text-anchor="middle" fill="#ffd88a" font-size="7.5" font-family="JetBrains Mono,monospace">IMMIGRATION</text>${[0,1,2].map(i=>`<rect class="lit" x="${56+i*50}" y="374" width="22" height="12"/>`).join('')}</g>
+ <g><rect x="590" y="330" width="170" height="62" fill="#4a3b52"/><rect x="590" y="322" width="170" height="10" fill="#2a2036"/><text x="675" y="352" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Sora,sans-serif">NEPAL · BELAHIYA</text><text x="675" y="366" text-anchor="middle" fill="#ffd88a" font-size="7.5" font-family="JetBrains Mono,monospace">IMMIGRATION</text>${[0,1,2].map(i=>`<rect class="lit" x="${606+i*50}" y="374" width="22" height="12"/>`).join('')}</g>
+ <rect x="340" y="318" width="8" height="76" fill="#d8dde9"/><rect x="452" y="318" width="8" height="76" fill="#d8dde9"/><rect x="334" y="302" width="132" height="22" rx="6" fill="#0f2a6b" stroke="#ffd88a" stroke-width="2"/><text x="400" y="317" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Sora,sans-serif">${rev?'WELCOME TO INDIA':'WELCOME TO NEPAL'}</text>
+ <g data-r="arm" transform="translate(348 386)"><rect x="0" y="-5" width="104" height="8" fill="#fff"/>${[0,1,2,3,4].map(i=>`<rect x="${6+i*20}" y="-5" width="10" height="8" fill="#e0373d"/>`).join('')}</g>
+ <g><rect x="148" y="250" width="3" height="144" fill="#ccc"/><g class="flag"><rect x="151" y="252" width="62" height="14" fill="#ff9933"/><rect x="151" y="266" width="62" height="14" fill="#fff"/><rect x="151" y="280" width="62" height="14" fill="#138808"/><circle cx="182" cy="273" r="4.5" fill="none" stroke="#0a2a8a" stroke-width="1.2"/></g></g>
+ <g><rect x="648" y="250" width="3" height="144" fill="#ccc"/><g class="flag"><path d="M651 252 L712 298 L682 298 L712 344 L651 344Z" fill="#dc143c" stroke="#003893" stroke-width="3"/><circle cx="668" cy="296" r="4" fill="#fff"/><circle cx="668" cy="325" r="5" fill="#fff"/></g></g>
+ <g data-r="lights">${lights}</g>
+ ${[0,1,2,3].map(i=>`<g data-r="pp" transform="translate(110 440)">${person(cols[i])}</g>`).join('')}
+ <g data-r="stamp" opacity="0" transform="translate(540 190)"><g transform="rotate(-10)"><rect x="-96" y="-38" width="192" height="76" rx="8" fill="none" stroke="#e0553a" stroke-width="3" stroke-dasharray="7 3"/><text y="-12" text-anchor="middle" fill="#e0553a" font-size="12" font-weight="800" font-family="JetBrains Mono,monospace">${rev?'INDIA · ENTRY':'NEPAL · ENTRY'}</text><text y="8" text-anchor="middle" fill="#e0553a" font-size="10" font-family="JetBrains Mono,monospace">SUNAULI BORDER</text><text y="26" text-anchor="middle" fill="#e0553a" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">${rev?'17 FEB 2027':'09 FEB 2027'}</text></g></g>
+ <g data-r="plate" opacity="0" transform="translate(400 470) scale(1)"><ellipse rx="52" ry="12" fill="#e9ecf3"/><ellipse cy="-3" rx="40" ry="8" fill="#fff"/>${rev?`<rect x="-14" y="-30" width="28" height="30" rx="5" fill="#d8b384"/><rect x="-14" y="-30" width="28" height="9" rx="4" fill="#f4e3c3"/>`:`<ellipse cx="-10" cy="-8" rx="22" ry="8" fill="#f8f4e6"/><ellipse cx="22" cy="-8" rx="10" ry="6" fill="#e0a43b"/><ellipse cx="-10" cy="-8" rx="9" ry="3" fill="#6bbf59"/>`}<path class="steam" d="M-10 -22 q-6 -8 0 -16" stroke="#fff" stroke-width="2" fill="none"/><path class="steam" d="M2 -22 q-6 -8 0 -16" stroke="#fff" stroke-width="2" fill="none"/><path class="steam" d="M14 -22 q-6 -8 0 -16" stroke="#fff" stroke-width="2" fill="none"/></g>`;
+ return{svg,init(root,s){const q=k=>root.querySelector(`[data-r=${k}]`),sky=mkSky(root),shade=q('shade'),arm=q('arm'),pp=$$('[data-r=pp]',root),st=q('stamp'),pl=q('plate'),li=q('lights');
+  return(p,h)=>{const k=sky(h);shade.setAttribute('opacity',k.night*.5);li.style.opacity=.25+k.night*.75;
+   arm.setAttribute('transform',`translate(348 386) rotate(${-72*(sm(.12,.28,p)-sm(.78,.92,p))})`);
+   const e=sm(.3,.8,p);pp.forEach((g,i)=>{const x=rev?lerp(690,110,e)+i*30:lerp(110,690,e)-i*30;g.setAttribute('transform',`translate(${x} 440) scale(${rev?-1:1} 1)`)});
+   const t=sm(.52,.62,p);st.setAttribute('opacity',t);st.setAttribute('transform',`translate(540 190) scale(${lerp(2.2,1,t)})`);
+   const u=sm(.8,.9,p);pl.setAttribute('opacity',u);pl.setAttribute('transform',`translate(400 470) scale(${lerp(.4,1,u)})`);return}}}}
+/* ---- POKHARA ---- */
+function pokB(s){const id=s.id;let ms='';[[250,250,260,11],[330,310,170,12],[560,380,250,13],[850,290,340,14],[1190,170,430,15]].forEach(a=>{const m=mtn(a[0]*.5,a[1]*.55+40,a[2]*.52,335,a[3],6);ms+=`<path d="${m.lit}" fill="url(#gl)"/><path d="${m.shade}" fill="url(#gs)"/>`});
+ let waves='';for(let i=0;i<14;i++)waves+=`<path d="M${(i*97)%900-80} ${345+i*11} q20 -5 40 0 t40 0" stroke="#fff" stroke-opacity=".16" fill="none" stroke-width="1.6"/>`;
+ const svg=`${skyMarkup(id,800,500,330)}<defs><linearGradient id="lk-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" data-s="lt"/><stop offset="1" data-s="lb"/></linearGradient><clipPath id="lc-${id}"><rect y="334" width="800" height="170"/></clipPath></defs>
+ <g id="pm-${id}">${ms}<path d="${ridgeP(91,900,350,34,.012)}" fill="#244a42" transform="translate(0 -6)"/></g><rect data-r="shade" width="800" height="334" fill="#020512" opacity="0"/>
+ <rect y="334" width="800" height="170" fill="url(#lk-${id})"/><g clip-path="url(#lc-${id})" opacity=".4"><use href="#pm-${id}" transform="matrix(1 0 0 -1 0 668)"/></g><g class="wv" clip-path="url(#lc-${id})">${waves}</g>
+ <g data-r="boat"><g class="rock"><path d="M-40 0 Q0 16 40 0 L32 -10 H-32Z" fill="#e0553a"/><path d="M-36 -3 H36" stroke="#ffd166" stroke-width="3"/><path d="M-6 -10 V-34 L22 -10Z" fill="#fff"/><rect x="-7" y="-36" width="2" height="26" fill="#ccc"/></g></g>
+ <g fill="#0f2a22"><path d="M560 336 q20 -34 40 0z"/><path d="M590 336 q24 -46 48 0z"/><path d="M640 336 q14 -30 28 0z"/><rect x="690" y="300" width="100" height="36" fill="#241f35"/><rect x="684" y="292" width="112" height="10" fill="#3a2f55"/>${[0,1,2,3].map(i=>`<rect class="lit" x="${700+i*22}" y="312" width="12" height="12" data-r="cafe"/>`).join('')}</g>`;
+ return{svg,init(root,s){const sky=mkSky(root,800,330),q=k=>root.querySelector(`[data-r=${k}]`),lt=q('lt')||root.querySelector('stop[data-s=lt]'),lb=root.querySelector('stop[data-s=lb]'),shade=q('shade'),boat=q('boat'),cafes=$$('[data-r=cafe]',root);
+  return(p,h)=>{const k=sky(h);shade.setAttribute('opacity',k.night*.55);lt.setAttribute('stop-color',mix(k.bot,'#0b3047',.5));lb.setAttribute('stop-color',mix(k.top,'#06202f',.65));
+   boat.setAttribute('transform',`translate(${lerp(120,620,p)} ${410+Math.sin(p*14)*3})`);cafes.forEach(c=>c.style.opacity=.35+k.night*.65);return}}}}
+
+const BUILD={train:trainB,flight:flightB,vehicle:vehB,border:borderB,pokhara:pokB};
+
+/* =============== SCENE HTML =============== */
+function sceneHTML(s,B){const wps=s.wps||[];
+ return `<section class="scene" id="s-${s.id}" style="--h:${s.h||220}vh" ${s.nav?`data-nav="${s.nav}"`:''}><div class="sticky"><div class="stage"><svg class="sv" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">${B.svg}</svg>${B.extra||''}
+ <div class="hud t"><b class="mono">${s.day}</b><span class="mono clk">--</span></div><div class="hud b"><span class="mono km"></span><span class="mono wp"></span></div></div>
+ <article class="info"><p class="eyebrow mono">${s.day}</p><h2>${s.title}</h2><p class="lead">${s.lead}</p>
+ <div class="facts">${s.facts.map(f=>`<div><small>${f[0]}</small><b>${f[1]}</b></div>`).join('')}</div>
+ ${wps.length?`<div class="route"><i></i>${wps.map(w=>`<u data-p="${w[0]}" style="left:${w[0]*100}%"><em>${w[1]}</em></u>`).join('')}</div>`:''}
+ <ol class="tl">${s.items.map(i=>`<li data-p="${i[0]}"><time class="mono">${i[1]}</time><span>${i[2]}</span></li>`).join('')}</ol>
+ <div class="chips">${(s.cost||[]).map(c=>`<span><small>${c[0]}</small>${c[1]}${c[2]?`<em>${c[2]}</em>`:''}</span>`).join('')}</div>${s.note?`<p class="note">${s.note}</p>`:''}</article></div></section>`}
+function mkUpd(s,root,B){const clk=$('.clk',root),km=$('.km',root),wp=$('.wp',root),fill=$('.route i',root),lis=$$('.tl li',root),us=$$('.route u',root),A=Date.parse(s.clock[0]+'Z'),Z=Date.parse(s.clock[1]+'Z'),upd=B.init(root,s);
+ return p=>{const t=lerp(A,Z,p),h=(t%864e5)/36e5,ret=upd(p,h);clk.textContent='≈ '+fmtClock.format(t).replace(',','');
+  let extra='';if(typeof ret==='string')extra=' · '+ret;else if(ret!=null&&s.vmax)extra=' · '+Math.round(ret*s.vmax)+' km/h';
+  km.textContent=s.km>1?`${Math.round(p*s.km)} / ${s.km} km${extra}`:(extra?extra.slice(3):'Border');
+  const cur=(s.wps||[]).filter(w=>p>=w[0]-.001).pop();wp.textContent=cur?'▸ '+cur[1]:'';if(fill)fill.style.width=p*100+'%';
+  us.forEach(u=>u.classList.toggle('pass',p>=+u.dataset.p-.001));let last=-1;lis.forEach((li,i)=>{const d=p>=+li.dataset.p-.001;li.classList.toggle('done',d);li.classList.remove('now');if(d)last=i});if(last>=0)lis[last].classList.add('now')}}
+
+/* =============== TREK =============== */
+const TL=[];for(let i=1;i<TW.length;i++){const a=TW[i-1],b=TW[i],k=b[3]||'walk',A=Date.parse(a[2]+'Z'),Bt=Date.parse(b[2]+'Z'),dur=(Bt-A)/6e4;TL.push({a:{n:a[0],alt:a[1],t:A},b:{n:b[0],alt:b[1],t:Bt},k,w:k==='night'?70:k==='rest'?35:dur,mv:k==='walk'||k==='jeep'})}
+const CUM=[0];TL.forEach(l=>CUM.push(CUM[CUM.length-1]+l.w));const TOT=CUM[CUM.length-1];
+let MC=0;TL.forEach(l=>{l.mc0=MC;if(l.mv)MC+=l.w;l.mc1=MC});const MVT=MC;
+const ABCI=TL.findIndex(l=>l.b.n==='ABC'&&l.k==='walk'),MCABC=TL[ABCI].mc1;
+function trekAt(p){const S=p*TOT;let i=TL.findIndex((l,j)=>S<=CUM[j+1]);if(i<0)i=TL.length-1;const l=TL[i],f=clamp((S-CUM[i])/l.w);return{l,i,f,t:lerp(l.a.t,l.b.t,f),alt:l.mv?lerp(l.a.alt,l.b.alt,f):l.a.alt,mc:l.mv?l.mc0+f*l.w:l.mc0}}
+function trekHTML(){const r=rng(77);let far='',ring='',lab='',forest='';
+ for(let i=0;i<11;i++){const m=mtn(i*250,470+r()*110,230,760,200+i,6);far+=`<path d="${m.lit}" fill="url(#gl)"/><path d="${m.shade}" fill="url(#gs)"/>`}
+ [[300,250,300,'Machapuchare 6,993 m'],[560,380,250,'Hiunchuli 6,441 m'],[850,280,340,'Annapurna South 7,219 m'],[1190,150,430,'Annapurna I 8,091 m'],[1500,290,300,'Gangapurna 7,455 m']].forEach((a,i)=>{const m=mtn(a[0],a[1],a[2],760,300+i,8);ring+=`<path d="${m.lit}" fill="url(#gl)"/><path d="${m.shade}" fill="url(#gs)"/><path class="alp-l" data-r="alp" d="${m.lit}" fill="url(#alp)" opacity="0" style="mix-blend-mode:screen"/>`;lab+=`<text x="${a[0]+10}" y="${a[1]-10}" fill="#fff" font-size="15" opacity=".8" font-family="JetBrains Mono,monospace" text-anchor="middle">${a[3]}</text>`});
+ for(let i=0;i<16;i++){const x=i*57+r()*20,h=50+r()*60;forest+=`<path d="M${x} 760 l-${h*.28} 0 l${h*.28} -${h*1.5} l${h*.28} ${h*1.5}z"/>`}
+ let stones='';for(let i=0;i<16;i++)stones+=`<ellipse cx="${i*100+r()*30}" cy="${720+r()*70}" rx="${24+r()*26}" ry="${6+r()*5}" fill="#2a2018" opacity=".7"/>`;
+ let flags='';for(let i=0;i<20;i++){const t=i/19,x=(1-t)*(1-t)*380+2*(1-t)*t*800+t*t*1220,y=(1-t)*(1-t)*120+2*(1-t)*t*190+t*t*110;flags+=`<rect class="fl" style="animation-delay:${(i*.13)%1.4}s" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="22" height="30" fill="${['#2d7dd2','#fff','#e0373d','#2fae5f','#ffd23f'][i%5]}"/>`}
+ const hk=`<g data-r="hk"><g class="hkb"><circle cx="0" cy="-92" r="9" fill="#f1c9a2"/><path d="M-9 -96 Q0 -112 10 -96Z" fill="#ff6b4a"/><rect x="-10" y="-82" width="20" height="38" rx="8" fill="#2d7dd2"/><rect x="-25" y="-80" width="15" height="31" rx="5" fill="#ff8a3d"/><g class="lg a"><rect x="-8" y="-46" width="7" height="46" rx="3" fill="#2a2f45"/></g><g class="lg b"><rect x="1" y="-46" width="7" height="46" rx="3" fill="#2a2f45"/></g><path d="M10 -70 L24 -22" stroke="#cfd6e6" stroke-width="2.5"/></g></g>`;
+ const lodge=`<g data-r="lodge" opacity="0"><rect x="-70" y="-84" width="140" height="84" fill="#5b4636"/><path d="M-82 -84 L0 -128 L82 -84Z" fill="#7a2f2f"/><rect class="lit" x="-46" y="-62" width="30" height="26"/><rect class="lit" x="16" y="-62" width="30" height="26"/><rect x="-10" y="-46" width="20" height="46" fill="#2b1f17"/><text y="12" text-anchor="middle" fill="#fff" font-size="13" font-family="JetBrains Mono,monospace" opacity=".8">Zzz…</text></g>`;
+ return `<section class="scene trek" id="s-trek" data-nav="Trek" style="--h:1100vh"><div class="sticky"><div class="stage" id="tstage">
+ <svg class="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${skyMarkup('trek',1600,900,640)}
+  <g data-r="far" opacity=".75"><g>${far}</g></g>
+  <g data-r="ringw" opacity=".3"><g data-r="ring">${ring}${lab}</g></g>
+  <g data-r="mid"><path data-r="midp" d="${ridgeP(404,3600,650,170,.004)}" fill="#2c5c3f"/><path data-r="snowp" d="${ridgeP(404,3600,650,170,.004)}" fill="#eaf2ff" opacity="0"/></g>
+  <g data-r="forest" fill="#143a2a"><g data-r="ft"><g>${forest}</g><g transform="translate(800 0)">${forest}</g><g transform="translate(1600 0)">${forest}</g></g></g>
+  <rect data-r="fog" y="560" width="1600" height="120" fill="#fff" opacity=".0" filter="url(#blur6)"/>
+  <rect data-r="shade" width="1600" height="900" fill="#020512" opacity="0"/>
+  <rect y="680" width="1600" height="220" fill="#4a3b2c"/><rect data-r="snowg" y="680" width="1600" height="220" fill="#eef4ff" opacity="0"/><g data-r="st">${stones}${stones.replace(/cx="/g,'cx="1')}</g>
+  <g data-r="lg" transform="translate(1000 690) scale(1.6)">${lodge}</g>
+  <g data-r="hkw" transform="translate(520 700) scale(1.7)">${hk}</g>
+  <g class="abcf" data-r="abcf"><path d="M380 120 Q800 190 1220 110" stroke="#fff" fill="none" stroke-width="2" opacity=".7"/>${flags}</g>
+ </svg><canvas id="tsnow" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+ <div class="t-hud"><div class="alt"><span id="tAlt">1,780</span><small>m</small></div><div class="row"><span class="mono" id="tAir"></span><span class="mono" id="tTmp"></span><span class="mono" id="tClk"></span></div><div class="where mono" id="tWhere"></div></div>
+ <aside class="t-card" id="tCard"></aside><div class="hint mono">KEEP SCROLLING — THE HIKER WALKS WHILE YOU DO</div>
+ <div class="abc-pop"><b>You made it.</b><small>ANNAPURNA BASE CAMP · 4,130 M</small></div>
+ <div class="t-prof"><svg id="prof" viewBox="0 0 1000 150"></svg></div></div></div></section>`}
+function trekInit(root){const q=k=>root.querySelector(`[data-r=${k}]`),sky=mkSky(root,1600,640),stage=$('#tstage',root),far=q('far'),ringw=q('ringw'),ring=q('ring'),mid=q('mid'),midp=q('midp'),snowp=q('snowp'),forest=q('forest'),ft=q('ft'),fog=q('fog'),shade=q('shade'),snowg=q('snowg'),st=q('st'),lg=q('lg'),lodge=q('lodge'),hkw=q('hkw'),alps=$$('[data-r=alp]',root);
+ const tAlt=$('#tAlt'),tAir=$('#tAir'),tTmp=$('#tTmp'),tClk=$('#tClk'),tWhere=$('#tWhere'),card=$('#tCard'),prof=$('#prof');
+ const PX0=30,PW=940,yOf=a=>128-(a-700)/(4200-700)*104,xOf=m=>PX0+m/MVT*PW;
+ const pts=[[0,1780,'Jhinu']];TL.forEach(l=>{if(l.mv)pts.push([l.mc1,l.b.alt,l.b.n])});
+ const dFull=pts.map((q,i)=>(i?'L':'M')+xOf(q[0]).toFixed(1)+' '+yOf(q[1]).toFixed(1)).join(' ');
+ const seen=new Set();let labels='';pts.forEach((q,i)=>{if(i===0||seen.has(q[2])||q[2]==='Pokhara')return;seen.add(q[2]);labels+=`<text x="${xOf(q[0])}" y="${yOf(q[1])-9}" fill="#cfe0ff" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono,monospace">${q[2]}</text>`});
+ let ticks='';TL.forEach(l=>{if(l.k==='night')ticks+=`<line x1="${xOf(l.mc0)}" x2="${xOf(l.mc0)}" y1="22" y2="142" stroke="#fff" stroke-opacity=".12" stroke-dasharray="3 4"/><text x="${xOf(l.mc0)+4}" y="146" fill="#8ea2c6" font-size="8.5" font-family="JetBrains Mono,monospace">${new Date(l.a.t).toISOString().slice(8,10)} Feb night</text>`});
+ prof.innerHTML=`<defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fdcff" stop-opacity=".45"/><stop offset="1" stop-color="#7fdcff" stop-opacity="0"/></linearGradient></defs>${ticks}<path d="${dFull} L${xOf(MVT)} 140 L${PX0} 140Z" fill="url(#pf)"/><path d="${dFull}" fill="none" stroke="#7fdcff" stroke-opacity=".35" stroke-width="2"/><path id="pDone" fill="none" stroke="#ffb454" stroke-width="3.2" stroke-linecap="round"/>${labels}<g id="pDot"><circle r="9" fill="#ffb454" opacity=".25"/><circle r="4.5" fill="#fff" stroke="#ffb454" stroke-width="2"/></g>`;
+ const pDone=$('#pDone',prof),pDot=$('#pDot',prof);let curDay='';const walkT=document.body;
+ const cv=$('#tsnow',root);let ints=0;snowfall(cv,()=>ints);
+ return p=>{const o=trekAt(p),k=sky(mod(o.t/36e5,24)),alt=o.alt,an=clamp((alt-1800)/2300),sd=o.mc<=MCABC?o.mc:2*MCABC-o.mc,back=o.mc>MCABC||(o.l.k==='night'&&o.l.a.n==='ABC'&&false);
+  shade.setAttribute('opacity',k.night*.58);const night=o.l.k==='night';
+  far.style.transform=`translateX(${-sd*.34}px)`;ring.style.transform=`translateX(${-sd*.07}px)`;ringw.setAttribute('opacity',lerp(.3,1,sm(2600,3900,alt)));mid.style.transform=`translateX(${-sd*1.05}px)`;
+  const sc=lerp(1,1.32,an);far.parentNode.style.cssText=`transform-origin:800px 800px`;ring.parentNode.style.cssText=`transform:scale(${sc});transform-origin:800px 800px`;
+  midp.setAttribute('fill',mix('#2c5c3f','#6d7280',sm(2400,3600,alt)));snowp.setAttribute('opacity',sm(3000,3900,alt)*.9);forest.style.opacity=1-sm(2700,3500,alt);ft.style.transform=`translateX(${-mod(sd*3.2,800)}px)`;
+  snowg.setAttribute('opacity',sm(2900,3700,alt)*.85);st.style.transform=`translateX(${-mod(sd*5.4,1600)}px)`;
+  fog.setAttribute('opacity',.1+.18*Math.sin(p*60)*Math.sin(p*60)*(1-k.night*.6));alps.forEach(a=>a.setAttribute('opacity',sm(15.8,17.6,mod(o.t/36e5,24))*(1-sm(17.6,18.8,mod(o.t/36e5,24)))*sm(3300,3800,alt)*.9));
+  const moving=o.l.mv;hkw.setAttribute('transform',`translate(520 700) scale(${back?-1.7:1.7} 1.7)`);hkw.style.opacity=night||o.l.k==='rest'?0:(o.l.k==='jeep'?0:1);
+  lg.firstElementChild.setAttribute('opacity',night||o.l.k==='rest'?1:0);
+  ints=sm(2800,4100,alt)*.9;
+  const day=new Date(o.t).toISOString().slice(5,10);if(day!==curDay&&TD[day]){curDay=day;const d=TD[day];card.innerHTML=`<p class="eyebrow mono">${d.h}</p><h3>${d.t}</h3><p class="m mono">${d.m}</p><ul>${d.r.map(x=>`<li><time class="mono">${x[0]}</time><span>${x[1]}</span></li>`).join('')}</ul><p class="st">${d.s}</p><p class="nt">${d.n}</p>`;card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop')}
+  tAlt.textContent=Math.round(alt).toLocaleString('en-IN');tAir.textContent='AIR '+Math.round(Math.exp(-alt/8400)*100)+'% of sea level';tTmp.textContent='≈ '+Math.round(19-.0065*(alt-800)-9*k.night)+'°C est.';tClk.textContent=fmtClock.format(o.t).replace(',','');
+  tWhere.textContent=night?`🌙 Overnight at ${o.l.a.n}`:o.l.k==='rest'?`🍲 Lunch stop · ${o.l.a.n}`:o.l.k==='jeep'?`🚙 Jeep ${o.l.a.n} → ${o.l.b.n}`:`🥾 ${o.l.a.n} → ${o.l.b.n}`;
+  stage.classList.toggle('at-abc',alt>=4095);
+  const x=xOf(o.mc),y=yOf(alt),ix=[];for(let i=0;i<pts.length;i++){if(pts[i][0]<=o.mc)ix.push(i)}let dstr=ix.map((i,j)=>(j?'L':'M')+xOf(pts[i][0]).toFixed(1)+' '+yOf(pts[i][1]).toFixed(1)).join(' ');dstr+=` L${x.toFixed(1)} ${y.toFixed(1)}`;pDone.setAttribute('d',dstr);pDot.setAttribute('transform',`translate(${x} ${y})`)}}
+function snowfall(cv,getI,fixed){const c=cv.getContext('2d');let W,H;const F=[];for(let i=0;i<170;i++)F.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.6+.3,d:Math.random()*6});
+ const rs=()=>{W=cv.width=cv.clientWidth||1;H=cv.height=cv.clientHeight||1};rs();addEventListener('resize',rs);let t=0;
+ (function loop(){requestAnimationFrame(loop);const b=cv.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const I=fixed?fixed:getI();c.clearRect(0,0,W,H);if(I<=.02)return;t+=.016;c.fillStyle='#fff';
+  F.forEach((f,i)=>{if(i/F.length>I)return;f.y+=f.s*.0016*(1+I);f.x+=Math.sin(t+f.d)*.0006+.0004;if(f.y>1){f.y=-.02;f.x=Math.random()}if(f.x>1)f.x=0;c.globalAlpha=.35+f.r*.2;c.beginPath();c.arc(f.x*W,f.y*H,f.r,0,6.283);c.fill()})})()}
+
+/* =============== HERO =============== */
+function heroSVG(){const r=rng(99);let far='',big='',glow='';
+ for(let i=0;i<9;i++){const m=mtn(i*210-40,480+r()*60,170,740,40+i,6);far+=`<path d="${m.lit}" fill="url(#gl)"/><path d="${m.shade}" fill="url(#gs)"/>`}
+ [[270,260,260],[350,310,170],[560,390,250],[850,290,340],[1190,150,430],[1500,290,300]].forEach((a,i)=>{const m=mtn(a[0],a[1],a[2],740,7+i*3,8);big+=`<path d="${m.lit}" fill="url(#gl)"/><path d="${m.shade}" fill="url(#gs)"/>`;glow+=`<path class="alpen" d="${m.lit}" fill="url(#alp)"/>`});
+ let st='';for(let i=0;i<150;i++)st+=`<circle class="tw" cx="${(r()*1600)|0}" cy="${(r()*500)|0}" r="${(r()*1.6+.3).toFixed(1)}" style="animation-delay:${(r()*4).toFixed(1)}s"/>`;
+ let fl='';for(let i=0;i<16;i++){const t=i/15,x=(1-t)*(1-t)*80+2*(1-t)*t*360+t*t*700,y=(1-t)*(1-t)*790+2*(1-t)*t*860+t*t*760;fl+=`<rect class="fl" style="animation-delay:${(i*.11)%1.4}s" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="20" height="26" fill="${['#2d7dd2','#fff','#e0373d','#2fae5f','#ffd23f'][i%5]}"/>`}
+ return `<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop id="hsT" offset="0" stop-color="#04071a"/><stop id="hsB" offset="1" stop-color="#101b45"/></linearGradient><radialGradient id="hsg"><stop offset="0" stop-color="#ffe3a8"/><stop offset=".25" stop-color="#ffb06a" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1600" height="900" fill="url(#hs)"/><g class="hstars" fill="#fff">${st}</g>
+ <g class="hsun"><circle cx="690" cy="440" r="420" fill="url(#hsg)"/><circle cx="690" cy="440" r="44" fill="#fff3cf"/></g>
+ <g data-depth=".4" opacity=".55">${far}</g>
+ <g data-depth=".9">${big}${glow}<path class="plume" d="M1180 160 q120 -30 260 -10 q-120 22 -260 10z" fill="#fff" filter="url(#blur6)"/></g>
+ <g data-depth="1.6"><path d="${ridgeP(5,1900,700,90,.004)}" transform="translate(-150 40)" fill="#0f1a3c"/></g>
+ <g data-depth="2.6"><path d="${ridgeP(8,1900,770,70,.006)}" transform="translate(-150 40)" fill="#09112b"/>
+  <g transform="translate(980 770)"><path d="M0 0 l36 -42 l36 42z" fill="#ffb454"/><path d="M80 6 l30 -34 l30 34z" fill="#ff8a65"/><path d="M-62 6 l30 -34 l30 34z" fill="#7fdcff" opacity=".9"/><circle cx="36" cy="-12" r="3" fill="#fff"/></g>
+  <g transform="translate(1060 706)"><circle r="6" fill="#ffb454"/><circle class="ring" r="6" fill="none" stroke="#ffb454" stroke-width="2"/><circle class="ring" style="animation-delay:1.3s" r="6" fill="none" stroke="#ffb454" stroke-width="2"/><text x="14" y="-12" fill="#ffd59a" font-size="16" font-family="JetBrains Mono,monospace" font-weight="600">ABC · 4,130 m</text></g>
+  <path d="M80 790 Q360 860 700 760" stroke="#ddd" fill="none" stroke-width="1.5"/>${fl}</g>
+ <g data-depth="4"><path d="${ridgeP(12,1900,850,50,.01)}" transform="translate(-150 40)" fill="#050a1d"/></g>`}
+function initHero(){const svg=$('#heroSvg');svg.innerHTML=heroSVG();const layers=$$('[data-depth]',svg);let mx=0,my=0;
+ const ap=()=>{const sy=Math.min(scrollY,innerHeight);layers.forEach(g=>{const d=+g.dataset.depth;g.style.transform=`translate(${(-mx*d*14).toFixed(1)}px,${(-my*d*8+sy*d*.09).toFixed(1)}px)`})};
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;ap()});addEventListener('scroll',ap,{passive:true});ap();
+ const t=$('#ttl');let n=0;t.innerHTML=['Annapurna','Base Camp'].map(w=>`<span class="l">${[...w].map(c=>c===' '?'<span class="ch">&nbsp;</span>':`<span class="ch" style="animation-delay:${(.9+(n++)*.07).toFixed(2)}s">${c}</span>`).join('')}</span>`).join('');
+ snowfall($('#hsnow'),null,.55)}
+
+/* =============== BUDGET =============== */
+let N=4,CUR='INR';
+const fI=n=>'₹'+Math.round(n).toLocaleString('en-IN'),fN=n=>'NPR '+Math.round(n).toLocaleString('en-IN'),fC=n=>CUR==='INR'?fI(n):fN(n);
+function calc(n){return ITEMS.map(it=>{const pp=it.b==='room'?it.a*it.nights*Math.ceil(n/4)/n:it.a;return{...it,pp,npr:it.c==='NPR'?pp:pp*RATE,inr:it.c==='INR'?pp:pp/RATE}})}
+const val=x=>CUR==='INR'?x.inr:x.npr;
+function totals(n){const L=calc(n),e=L.reduce((a,x)=>a+val(x),0);return{L,e,all:e}}
+function renderBudget(){const T=totals(N),L=T.L;$('#nVal').textContent=N;$('#nTxt').textContent=N;
+ const nprAll=L.filter(x=>x.c==='NPR').reduce((a,x)=>a+x.pp,0),inrAll=L.filter(x=>x.c==='INR').reduce((a,x)=>a+x.pp,0),inrEq=L.reduce((a,x)=>a+x.inr,0),nprEq=L.reduce((a,x)=>a+x.npr,0);
+ $('#budCards').innerHTML=`<div class="cd"><small>Per person · everything</small><b>${fC(T.all)}</b><p>All travel, stays, permits, gear and insurance · no optional, no reserve</p></div>
+ <div class="cd"><small>Group of ${N} · everything</small><b>${fC(T.all*N)}</b><p>Trek lodges include dinner + breakfast</p></div>
+ <div class="cd"><small>Cash to carry in Nepal</small><b>${fN(Math.ceil(nprAll/500)*500)} pp</b><p>≈ ${fI(Math.ceil(nprAll/500)*500/RATE)} pp · group ${fN(Math.ceil(nprAll/500)*500*N)}. No ATMs on the trail — withdraw in Pokhara.</p></div>
+ <div class="cd"><small>Pay in India (online/cash)</small><b>${fI(inrAll)} pp</b><p>Trains, flight, taxis, food, insurance · group ${fI(inrAll*N)}</p></div>`;
+ const grp={};L.forEach(x=>{grp[x.g]=(grp[x.g]||0)+x.inr});const mx=Math.max(...Object.values(grp));
+ $('#budBars').innerHTML=Object.entries(grp).map(([g,v])=>`<div class="bar"><span>${g}</span><i data-w="${v/mx*100}"></i><span class="mono">${fC(CUR==='INR'?v:v*RATE)}</span></div>`).join('');setTimeout(()=>$$('#budBars i').forEach(i=>i.style.width=i.dataset.w+'%'),60);
+ let h=`<thead><tr><th>Item</th><th>Rate (native)</th><th>Basis</th><th>Per person</th><th>Group of ${N}</th></tr></thead><tbody>`,cg='';
+ L.forEach(x=>{if(x.g!==cg){cg=x.g;h+=`<tr class="g"><td colspan="5">${cg}</td></tr>`}h+=`<tr><td>${x.n}<small>${x.note}</small></td><td>${x.c==='NPR'?fN(x.a):fI(x.a)}${x.b?' /room/night':''}</td><td>${x.b?`one room × ${x.nights} night, shared by ${N}${N>4?' (+ extra rooms)':''}`:'per person'}</td><td>${fC(val(x))}</td><td>${fC(val(x)*N)}</td></tr>`});
+ h+=`<tr class="sum"><td colspan="3">Grand total</td><td>${fC(T.all)}</td><td>${fC(T.all*N)}</td></tr><tr class="sum"><td colspan="3" style="font-weight:400;color:var(--mut)">Same total in the other currency</td><td style="font-weight:400;color:var(--mut)">${CUR==='INR'?fN(nprEq):fI(inrEq)}</td><td style="font-weight:400;color:var(--mut)">${CUR==='INR'?fN(nprEq*N):fI(inrEq*N)}</td></tr></tbody>`;
+ $('#budTbl').innerHTML=h}
+
+/* =============== LISTS =============== */
+const SAFE=[['⛰ Altitude sickness','Symptoms: headache, nausea, dizziness, unusual tiredness. Walk slowly, drink 3–4 L a day, no alcohol. Never ascend with worsening symptoms — descend. Talk to a doctor before the trip about any medication.'],
+['❄ Cold &amp; snow in February','Nights at MBC/ABC can fall well below −10 °C; trails may carry ice or snow. Rent a sleeping bag rated to about −15 °C and microspikes; keep batteries warm in your sleeping bag.'],
+['🌨 Avalanche ground','Stretches beyond Dovan (Himalaya–Deurali) and MBC–ABC are avalanche-prone after snowfall. Ask lodge owners that morning, cross chutes early and one at a time, and wait a day after heavy snow.'],
+['🌅 Daylight','Sunrise ≈ 06:35, sunset ≈ 17:55 in mid-Feb. Plans end by ~17:00; carry a headlamp each. Never walk after dark.'],
+['🔀 Fallbacks built in','Day 4: sleep Chhomrong if late. Day 7: sleep Bamboo if not leaving by 14:30. Day 9 is a full buffer day before the bus/train chain.'],
+['🚑 Insurance &amp; emergencies','Buy insurance that explicitly covers trekking to 4,500 m and helicopter evacuation. Keep group together, share the ITINERARY with family, save Nepal Tourist Police (1144) and Nepal Police (100) — verify numbers before you go.']];
+const CK=[['Permits &amp; documents',['Passport or the ID accepted at the land border (verify)','2–4 passport photos each','ACAP permit — Pokhara NTB (verify fee and office hours)','TIMS / registration — verify whether still required','Check whether a licensed guide is mandatory or independent trekking is allowed for Feb 2027','Insurance policy printed + digital','E-tickets: train, flight, bus','Family has your itinerary']],
+['Rent in Pokhara',['Sleeping bag (−15 °C)','Down jacket','Trekking poles','Microspikes / light crampons','Duffel (optional)']],
+['Clothing',['Broken-in trekking boots','2 thermal base layers','Fleece + insulated mid-layer','Waterproof shell jacket + pants','Trekking pants ×2','Wool socks ×4','Liner + insulated gloves','Warm hat, buff','Sunglasses (cat. 3–4)']],
+['Kit &amp; health',['Headlamp + spare batteries','2 × 1 L bottles + purification tablets','Power bank (cold drains batteries)','Sunscreen SPF 50, lip balm','First-aid kit, blister plasters, personal meds','Toilet paper, hand sanitizer','Snacks (nuts, chocolate)','Small NPR notes + coins','Rain cover for pack']]];
+const ORDER=[['IRCTC · Bengaluru → Hyderabad','Opens ~60 days ahead — around 10 Dec 2026 for the 8 Feb train. Choose one that arrives by ~07:00.','Today / ASAP'],
+['Flight · Hyderabad → Gorakhpur (9 Feb)','Pick a flight leaving ≥ 4 h after the train arrives and landing before ~13:30. Compare fares for 4 seats.','Right after the train'],
+['IRCTC · Gorakhpur → Bengaluru (17 Feb) · Sleeper ₹900 pp','Opens ~60 days ahead — around 19 Dec 2026. Choose an evening departure, Sleeper class.','≈ 19 Dec 2026'],
+['Travel + trek insurance','Must cover trekking to 4,500 m and helicopter rescue.','Before paying non-refundable items'],
+['Pokhara hotel · 10 Feb night (one room for 4)','Free-cancellation option; confirm early check-in for a 08:00 arrival.','By mid-January'],
+['Sunauli → Pokhara night bus','Usually bought at the bus counter / through hotels near the border — confirm seats on arrival.','9 Feb evening'],
+['Permits + gear rental','In Pokhara on 10 Feb: ACAP/TIMS + sleeping bags, jackets, poles, spikes.','10 Feb'],
+['Jeep to Jhinu','Arrange the evening before for a 06:30 start; ask about a reserved jeep for 4.','10 Feb evening'],
+['Return jeep + Pokhara → Sunauli bus','Lodge owner can phone the jeep; bus seats on 15–16 Feb.','On the trek / 15 Feb']];
+function renderLists(){
+ $('#safeGrid').innerHTML=SAFE.map(x=>`<div class="cd"><b style="font-size:18px">${x[0]}</b><p style="margin-top:6px;font-size:13.5px;color:#c3d3f0">${x[1]}</p></div>`).join('');
+ let key='abc27-ck',saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ $('#ckGrid').innerHTML=`<div class="cd"><ul class="ck">${CK.slice(0,2).map((g,gi)=>`<h4>${g[0]}</h4>${g[1].map((t,i)=>`<li><input type="checkbox" id="c${gi}_${i}" ${saved['c'+gi+'_'+i]?'checked':''}><span>${t}</span></li>`).join('')}`).join('')}</ul></div><div class="cd"><ul class="ck">${CK.slice(2).map((g,gi)=>`<h4>${g[0]}</h4>${g[1].map((t,i)=>`<li><input type="checkbox" id="c${gi+2}_${i}" ${saved['c'+(gi+2)+'_'+i]?'checked':''}><span>${t}</span></li>`).join('')}`).join('')}</ul></div>`;
+ const upd=()=>{const b=$$('#ckGrid input');const d=b.filter(x=>x.checked).length;$('#ckTxt').textContent=`${d} / ${b.length} ready`;$('#ckBar').style.width=d/b.length*100+'%';const o={};b.forEach(x=>{if(x.checked)o[x.id]=1});try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}};
+ $$('#ckGrid input').forEach(x=>x.addEventListener('change',upd));upd();
+ $('#orderList').innerHTML=ORDER.map(o=>`<li><b>${o[0]}</b><small>${o[1]}</small><br><em>${o[2]}</em></li>`).join('');
+ $('#itinList').innerHTML=DAYS.map(d=>`<div class="day"><div class="d">DAY<b>${d.n}</b>${d.d}</div><div><h4>${d.t}</h4><p>${d.p}</p></div><span class="tag">${d.tag}</span></div>`).join('')}
+
+/* =============== BOOT =============== */
+const story=$('#story');
+SCENES.forEach(s=>{if(s.type==='trek'){s.id='trek';story.insertAdjacentHTML('beforeend',trekHTML());return}s._B=BUILD[s.type](s);story.insertAdjacentHTML('beforeend',sceneHTML(s,s._B))});
+SCENES.forEach(s=>{s.root=$('#s-'+s.id);s.upd=s.type==='trek'?trekInit(s.root):mkUpd(s,s.root,s._B)});
+initHero();renderBudget();renderLists();
+(()=>{const T=totals(4);$('#heroBudget').textContent='₹'+(T.all*4/1e5).toFixed(2)+' L'})();
+
+/* =============== AGREE → WHATSAPP =============== */
+(()=>{const WA='918125466599',f=n=>n.toLocaleString('en-IN'),pp=Math.round(calc(4).reduce((a,x)=>a+x.inr,0)/100)*100,tot=pp*4,b=$('#agBtn'),inp=$('#agName');
+ $('#agTxt').textContent=`Estimated cost: about ₹${f(pp)} per person (₹${f(tot)} for 4 travellers). This covers all travel, one Pokhara night in a shared room, permits, gear rental, trek lodges with dinner + breakfast, lunches and insurance. No optional spending or reserve money is added. If you agree, enter your name and tap the button — WhatsApp opens with your agreement message ready to send.`;
+ const set=()=>{const nm=inp.value.trim()||'(my name)';const m=`Hi! I AGREE to join the Annapurna Base Camp trek, 8–19 Feb 2027 (Bengaluru → ABC → Bengaluru).\nName: ${nm}\nEstimated cost: about ₹${f(pp)} per person (₹${f(tot)} for 4 travellers).\nTravel: Sleeper train to Hyderabad, flight to Gorakhpur, border bus to Pokhara, Sleeper train back (₹900 pp).\nI confirm I am coming.`;b.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m)};
+ inp.addEventListener('input',set);set()})();
+
+/* counters */
+$$('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now()+1800;const f=now=>{const k=clamp((now-t0)/2200);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-IN');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+/* budget events */
+$('#curSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CUR=b.dataset.c;$$('#curSeg button').forEach(x=>x.classList.toggle('on',x===b));renderBudget()});
+$('#nMinus').onclick=()=>{N=Math.max(1,N-1);renderBudget()};$('#nPlus').onclick=()=>{N=Math.min(10,N+1);renderBudget()};
+/* nav dots */
+const navEls=$$('[data-nav]');$('#dots').innerHTML=navEls.map((e,i)=>`<a href="#${e.id||''}" data-i="${i}"><span>${e.dataset.nav}</span></a>`).join('');
+navEls.forEach(e=>{if(!e.id)e.id='n'+Math.random().toString(36).slice(2,7)});$$('#dots a').forEach((a,i)=>a.setAttribute('href','#'+navEls[i].id));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-25% 0px -25% 0px'});$$('.scene').forEach(s=>io.observe(s));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});$$('.day').forEach(d=>io2.observe(d));
+/* scroll loop */
+let tick=false,sto;
+function frame(){tick=false;const vh=innerHeight,H=document.documentElement.scrollHeight-vh;$('#bar').style.transform=`scaleX(${H>0?scrollY/H:0})`;
+ SCENES.forEach(s=>{const r=s.root.getBoundingClientRect();if(r.bottom<-vh*.3||r.top>vh*1.3)return;s.upd(clamp(-r.top/Math.max(1,r.height-vh)))});
+ let act=0;navEls.forEach((e,i)=>{if(e.getBoundingClientRect().top<vh*.5)act=i});$$('#dots a').forEach((a,i)=>a.classList.toggle('on',i===act))}
+function onScroll(){document.body.classList.add('scrolling');clearTimeout(sto);sto=setTimeout(()=>document.body.classList.remove('scrolling'),170);if(!tick){tick=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
+</script>
+</body>
+</html>
